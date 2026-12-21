@@ -18,11 +18,14 @@ export function AddToDeck({
   termLabel,
   decks,
   size = "sm",
+  onAdded,
 }: {
   termId: string;
   termLabel: string;
   decks: DeckOption[];
   size?: "sm" | "default";
+  /** Called after the term is in a deck (added now or already there). */
+  onAdded?: () => void;
 }) {
   const t = useTranslations("addToDeck");
   const [open, setOpen] = useState(false);
@@ -57,6 +60,7 @@ export function AddToDeck({
         return;
       }
       setDone(true);
+      onAdded?.();
       setMessage({
         kind: "ok",
         text: res.status === "added" ? t("success", { deck: label(deck) }) : t("already", { deck: label(deck) }),

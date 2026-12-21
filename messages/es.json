@@ -16,7 +16,8 @@
     "practice": "Práctica",
     "notes": "Notas",
     "notebook": "Cuaderno",
-    "symbols": "Banco de símbolos"
+    "symbols": "Banco de símbolos",
+    "captionSessions": "Sesiones de subtítulos"
   },
   "stats": {
     "level": "Nivel {level}",
@@ -568,5 +569,56 @@
       "4": "Interprete un diálogo completo, línea por línea. Se aprueba con {pass} % de promedio.",
       "5": "El examen oral simulado completo (llega en una fase posterior)."
     }
+  },
+  "captions": {
+    "title": "Subtítulos en vivo",
+    "blurb": "Voz a texto con traducción al lado, para practicar.",
+    "intro": "Pulse Empezar y hable (o reproduzca una grabación de práctica). El inglés y el español se detectan solos y cada línea se traduce.",
+    "privacy": "Solo práctica: use su propia voz o audio de práctica. Nunca llamadas reales con pacientes. El audio no se guarda; el texto queda en sus sesiones.",
+    "legend": "Colores de resaltado",
+    "transcript": "Transcripción en vivo",
+    "pastSessions": "Sesiones anteriores",
+    "latest": "Ir a lo último",
+    "start": "Empezar",
+    "resume": "Reanudar",
+    "pause": "Pausar",
+    "end": "Terminar y revisar",
+    "status": {
+      "idle": "Listo",
+      "listening": "Escuchando…",
+      "paused": "En pausa",
+      "ended": "Guardando…"
+    },
+    "lang": {
+      "en": "Inglés",
+      "es": "Español"
+    },
+    "kinds": {
+      "number": "Número",
+      "dose": "Dosis",
+      "time": "Hora",
+      "date": "Fecha",
+      "drug": "Medicamento",
+      "body": "Parte del cuerpo",
+      "term": "Término del glosario"
+    },
+    "close": "Cerrar",
+    "falseCognate": "Falso cognado",
+    "abbreviation": "Abreviatura",
+    "notInGlossary": "Esta palabra aún no está en el glosario.",
+    "sessionsTitle": "Sesiones de subtítulos",
+    "sessionsSubtitle": "Vuelva a leer sesiones anteriores y marque las líneas difíciles.",
+    "newSession": "Nueva sesión",
+    "noSessions": "Aún no hay sesiones. Abra los subtítulos en vivo desde la pestaña Práctica.",
+    "sessionMeta": "{lines, plural, one {# línea} other {# líneas}} · {difficult} difíciles · {saved} guardados",
+    "reviewTitle": "Revisión de la sesión",
+    "delete": "Eliminar",
+    "savedTerms": "Guardados en sus mazos",
+    "filter": "Mostrar líneas",
+    "allLines": "Todas ({count})",
+    "difficultLines": "Difíciles ({count})",
+    "emptySession": "No se subtituló nada en esta sesión.",
+    "markDifficult": "Marcar como difícil",
+    "unmarkDifficult": "Quitar marca de difícil"
   }
 }

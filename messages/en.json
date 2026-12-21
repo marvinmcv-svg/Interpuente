@@ -16,7 +16,8 @@
     "practice": "Practice",
     "notes": "Notes",
     "notebook": "Notebook",
-    "symbols": "Symbol bank"
+    "symbols": "Symbol bank",
+    "captionSessions": "Caption sessions"
   },
   "stats": {
     "level": "Level {level}",
@@ -568,5 +569,56 @@
       "4": "Interpret a full dialogue, line by line. Pass mark {pass}% on average.",
       "5": "The full oral mock exam (coming in a later phase)."
     }
+  },
+  "captions": {
+    "title": "Live captions",
+    "blurb": "Speech-to-text with translation side by side, for practice.",
+    "intro": "Press Start and speak (or play a practice recording). English and Spanish are detected automatically and each line is translated.",
+    "privacy": "Practice only: use your own voice or practice audio. Never real patient calls. Audio is not stored; the text is saved to your sessions.",
+    "legend": "Highlight colours",
+    "transcript": "Live transcript",
+    "pastSessions": "Past sessions",
+    "latest": "Jump to latest",
+    "start": "Start",
+    "resume": "Resume",
+    "pause": "Pause",
+    "end": "End and review",
+    "status": {
+      "idle": "Ready",
+      "listening": "Listening…",
+      "paused": "Paused",
+      "ended": "Saving…"
+    },
+    "lang": {
+      "en": "English",
+      "es": "Spanish"
+    },
+    "kinds": {
+      "number": "Number",
+      "dose": "Dose",
+      "time": "Time",
+      "date": "Date",
+      "drug": "Drug",
+      "body": "Body part",
+      "term": "Glossary term"
+    },
+    "close": "Close",
+    "falseCognate": "False cognate",
+    "abbreviation": "Abbreviation",
+    "notInGlossary": "This word is not in the glossary yet.",
+    "sessionsTitle": "Caption sessions",
+    "sessionsSubtitle": "Re-read past sessions and mark difficult lines.",
+    "newSession": "New session",
+    "noSessions": "No sessions yet. Start live captions from the Practice tab.",
+    "sessionMeta": "{lines, plural, one {# line} other {# lines}} · {difficult} difficult · {saved} saved",
+    "reviewTitle": "Session review",
+    "delete": "Delete",
+    "savedTerms": "Saved to your decks",
+    "filter": "Show lines",
+    "allLines": "All ({count})",
+    "difficultLines": "Difficult ({count})",
+    "emptySession": "Nothing was captioned in this session.",
+    "markDifficult": "Mark as difficult",
+    "unmarkDifficult": "Unmark difficult"
   }
 }

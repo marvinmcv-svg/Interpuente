@@ -102,6 +102,8 @@ export type Stroke = {
 };
 
 export type LiveLine = {
+  /** Audio chunk the line came from (order within the session). */
+  seq?: number;
   at: string;
   language: "en" | "es";
   text: string;

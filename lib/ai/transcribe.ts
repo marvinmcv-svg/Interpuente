@@ -1,7 +1,7 @@
 import "server-only";
 import { AiNotConfiguredError } from "./usage";
 
-/** Speech-to-text. Provider chosen with STT_PROVIDER. Streaming arrives in Phase 3. */
+/** Speech-to-text for drills (one recording at a time). Provider chosen with STT_PROVIDER. Live captions use stream-transcribe.ts. */
 export type TranscribeInput = {
   audio: Uint8Array;
   mimeType: string;

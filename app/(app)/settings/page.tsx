@@ -1,4 +1,4 @@
-import { ChevronRight, Layers, NotebookTabs, Shapes, Shield } from "lucide-react";
+import { Captions, ChevronRight, Layers, NotebookTabs, Shapes, Shield } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
@@ -53,6 +53,7 @@ export default async function SettingsPage() {
           { href: "/decks", icon: Layers, label: tn("decks") },
           { href: "/notes/notebook", icon: NotebookTabs, label: tn("notebook") },
           { href: "/notes/symbols", icon: Shapes, label: tn("symbols") },
+          { href: "/captions/sessions", icon: Captions, label: tn("captionSessions") },
           ...(user.profile.role === "admin" ? [{ href: "/admin", icon: Shield, label: tn("admin") }] : []),
         ].map(({ href, icon: Icon, label }) => (
           <Link key={href} href={href} className="flex items-center gap-3 p-4 font-black outline-none hover:bg-muted focus-visible:ring-4 focus-visible:ring-ring/40">

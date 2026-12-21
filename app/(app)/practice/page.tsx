@@ -1,4 +1,4 @@
-import { Lock } from "lucide-react";
+import { Captions, Lock } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -34,6 +34,17 @@ export default async function PracticePage({ searchParams }: { searchParams: Pro
           {t("practice.lockedNotice", { drill: t(`drillNames.${lockedDrill.id}`), level: lockedDrill.levels[0] })}
         </p>
       )}
+      <Link
+        href="/captions"
+        className="press flex items-center gap-4 rounded-2xl bg-secondary p-5 text-secondary-foreground outline-none [--press-shadow:var(--secondary-shadow)] focus-visible:ring-4 focus-visible:ring-ring/40"
+        data-testid="captions-entry"
+      >
+        <Captions className="size-10 shrink-0" aria-hidden />
+        <span className="flex flex-col">
+          <span className="text-lg font-black">{t("captions.title")}</span>
+          <span className="text-sm font-semibold opacity-90">{t("captions.blurb")}</span>
+        </span>
+      </Link>
       <ul className="grid gap-3 sm:grid-cols-2">
         {DRILLS.map((d) => {
           const Icon = DRILL_ICONS[d.id]!;
