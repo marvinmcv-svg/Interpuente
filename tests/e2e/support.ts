@@ -43,6 +43,19 @@ export async function resetLearner(email: string) {
   await db`delete from public.card_reviews where user_id = ${id}`;
   await db`delete from public.card_states where user_id = ${id}`;
   await db`delete from public.decks where owner_id = ${id}`;
+  await db`delete from public.note_pads where user_id = ${id}`;
+  await db`delete from public.attempts where user_id = ${id}`;
+  await db`delete from public.symbols where user_id = ${id}`;
+  await db`delete from public.level_progress where user_id = ${id}`;
+  await db`update public.profiles set current_level = 1 where id = ${id}`;
+  await db.end();
+}
+
+/** Puts the learner at a level (as if they had passed the checkpoints below it). */
+export async function setLevel(email: string, level: number) {
+  const id = await userId(email);
+  const db = sql();
+  await db`update public.profiles set current_level = ${level} where id = ${id}`;
   await db.end();
 }
 

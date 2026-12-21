@@ -20,7 +20,12 @@ export default defineConfig({
     trace: "off",
     // Use a preinstalled Chromium when the environment provides one
     // (e.g. PW_CHROMIUM_PATH=/opt/pw-browsers/chromium); otherwise Playwright's own.
-    launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
+    // Fake microphone (a test tone) so recording drills run without hardware.
+    launchOptions: {
+      ...(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}),
+      args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"],
+    },
+    permissions: ["microphone"],
   },
   projects: [
     { name: "mobile", use: { ...devices["Pixel 7"] } },

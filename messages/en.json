@@ -12,18 +12,39 @@
     "decks": "Decks",
     "admin": "Admin",
     "settings": "Settings",
-    "main": "Main navigation"
+    "main": "Main navigation",
+    "practice": "Practice",
+    "notes": "Notes",
+    "notebook": "Notebook",
+    "symbols": "Symbol bank"
   },
   "stats": {
     "level": "Level {level}",
-    "due": "{count, plural, =0 {No cards due} one {# card due} other {# cards due}}"
+    "due": "{count, plural, =0 {No cards due} one {# card due} other {# cards due}}",
+    "streak": "{count, plural, =0 {No streak yet} one {# day streak} other {# day streak}}",
+    "xp": "{xp} XP"
   },
   "levels": {
-    "1": { "name": "Foundations", "blurb": "The interpreter's role, ethics, and the body by system." },
-    "2": { "name": "Terminology", "blurb": "Body systems, abbreviations, drugs and false cognates." },
-    "3": { "name": "Sight translation", "blurb": "Read English forms aloud in Spanish." },
-    "4": { "name": "Consecutive", "blurb": "Doctor–patient dialogues, memory and note-taking." },
-    "5": { "name": "Exam readiness", "blurb": "Full NBCMI-style mock exams." }
+    "1": {
+      "name": "Foundations",
+      "blurb": "The interpreter's role, ethics, and the body by system."
+    },
+    "2": {
+      "name": "Terminology",
+      "blurb": "Body systems, abbreviations, drugs and false cognates."
+    },
+    "3": {
+      "name": "Sight translation",
+      "blurb": "Read English forms aloud in Spanish."
+    },
+    "4": {
+      "name": "Consecutive",
+      "blurb": "Doctor–patient dialogues, memory and note-taking."
+    },
+    "5": {
+      "name": "Exam readiness",
+      "blurb": "Full NBCMI-style mock exams."
+    }
   },
   "home": {
     "unit": "Level {level}",
@@ -35,7 +56,11 @@
     "locked": "Locked",
     "lockedHint": "Pass the Level {level} checkpoint (80%) to unlock.",
     "studyLevelDeck": "Study level {level} terms",
-    "pathLabel": "Learning path"
+    "pathLabel": "Learning path",
+    "openLevel": "Open level",
+    "suggested": "Suggested drill",
+    "streakToday": "You practised today",
+    "streakKeep": "Practise today to keep your streak"
   },
   "login": {
     "title": "Welcome back",
@@ -133,16 +158,27 @@
       "minutes": "{n}m",
       "hours": "{n}h",
       "days": "{n}d"
-    }
+    },
+    "listenAndSay": "Listen, then say it in Spanish"
   },
   "admin": {
     "title": "Admin",
-    "tabs": { "review": "Review", "import": "Import", "generate": "Generate", "users": "Users", "spend": "AI spend" },
+    "tabs": {
+      "review": "Review",
+      "import": "Import",
+      "generate": "Generate",
+      "users": "Users",
+      "spend": "AI spend"
+    },
     "reviewTitle": "Drafts waiting for review",
     "reviewEmpty": "No drafts to review.",
     "publish": "Publish",
     "reject": "Reject",
-    "kind": { "terms": "Terms", "scenarios": "Scenarios", "exam_items": "Exam questions" },
+    "kind": {
+      "terms": "Terms",
+      "scenarios": "Scenarios",
+      "exam_items": "Exam questions"
+    },
     "importTitle": "Import a content batch",
     "importHelp": "Paste CSV or JSON, or choose a file. Imported items arrive as drafts for review.",
     "importKind": "Content type",
@@ -195,7 +231,8 @@
     "account": "Account",
     "signedInAs": "Signed in as {email}",
     "about": "About",
-    "notACourse": "InterPuente is a practice tool. It does not replace the 40-hour medical interpreter training course required for certification."
+    "notACourse": "InterPuente is a practice tool. It does not replace the 40-hour medical interpreter training course required for certification.",
+    "more": "More"
   },
   "offline": {
     "title": "You're offline",
@@ -206,5 +243,330 @@
     "generic": "Something went wrong. Try again.",
     "notFound": "Page not found.",
     "home": "Go home"
+  },
+  "drillNames": {
+    "ethics": "Ethics scenarios",
+    "shadowing": "Shadowing",
+    "speed-match": "Speed match",
+    "false-friends": "False friend trap",
+    "catch-the-dose": "Catch the dose",
+    "memory-span": "Memory span",
+    "sight-translation": "Sight translation",
+    "record-replay": "Record and replay",
+    "symbol-drill": "Symbol drill",
+    "read-back": "Note and read back",
+    "photo-review": "Photo review",
+    "growing-segments": "Growing segments",
+    "notes-vs-memory": "Notes vs memory",
+    "notes-check": "Notes check",
+    "notes-vs-memory-memory": "Notes vs memory (memory)",
+    "notes-vs-memory-notes": "Notes vs memory (notes)"
+  },
+  "drillBlurbs": {
+    "ethics": "Pick the right action in tricky situations.",
+    "shadowing": "Repeat the audio a beat behind.",
+    "speed-match": "Match English and Spanish terms against the clock.",
+    "false-friends": "Spot the false cognate.",
+    "catch-the-dose": "Write down drug, dose, frequency and route.",
+    "memory-span": "Repeat, then interpret longer and longer segments.",
+    "sight-translation": "Read an English form aloud in Spanish.",
+    "record-replay": "Interpret a dialogue line by line.",
+    "symbol-drill": "Review your own symbols.",
+    "read-back": "Take notes, then interpret from them.",
+    "photo-review": "Check a photo of your paper notes.",
+    "growing-segments": "From 15 seconds to over a minute.",
+    "notes-vs-memory": "See how much your notes help."
+  },
+  "practice": {
+    "title": "Practice",
+    "subtitle": "Drills and games for your level.",
+    "levelOne": "Level {level}",
+    "levelRange": "Levels {from}–{to}",
+    "locked": "unlocks at level {level}",
+    "lockedNotice": "{drill} unlocks at level {level}. Pass your checkpoints to get there."
+  },
+  "weekly": {
+    "title": "This week",
+    "drills": "Drills",
+    "xp": "XP",
+    "average": "Avg score",
+    "commonErrors": "Most common errors",
+    "noErrors": "No errors recorded this week."
+  },
+  "drills": {
+    "close": "Close",
+    "play": "Play",
+    "replay": "Play again",
+    "playing": "Playing…",
+    "playedOnce": "Played (one listen only)",
+    "showText": "Show text",
+    "hideText": "Hide text",
+    "record": "Record",
+    "stop": "Stop",
+    "seconds": "{n} s",
+    "reRecord": "Record again",
+    "submit": "Check my interpretation",
+    "scoring": "Scoring…",
+    "continue": "Continue",
+    "next": "Next",
+    "finish": "Finish",
+    "check": "Check",
+    "start": "Start",
+    "playAgain": "Play again",
+    "tryAnother": "Try another",
+    "correct": "Correct!",
+    "incorrect": "Not quite",
+    "chooseAnswer": "Choose an answer",
+    "noContent": "There is nothing to practise here yet.",
+    "doneTitle": "Well done!",
+    "doneScore": "{correct} of {total} correct",
+    "averageScore": "Average score: {score}/100",
+    "stepOf": "{step} of {total}",
+    "scenarioMeta": "Level {level} · {lines} lines",
+    "showNotes": "Show notes",
+    "hideNotes": "Hide notes",
+    "interpretIntoEs": "{speaker}: interpret into Spanish",
+    "interpretIntoEn": "{speaker}: interpret into English",
+    "errors": {
+      "capReached": "You have reached this month's AI limit. Ask Marvin to raise it.",
+      "notConfigured": "This feature is not set up yet (speech provider missing).",
+      "micDenied": "Microphone access was blocked. Allow it in your browser settings.",
+      "unsupported": "Recording is not supported in this browser.",
+      "audio": "The audio could not be played.",
+      "failed": "Something went wrong. Please try again."
+    },
+    "errorTypes": {
+      "omission": "Omission",
+      "addition": "Addition",
+      "substitution": "Substitution",
+      "register": "Register"
+    },
+    "result": {
+      "great": "Great job!",
+      "good": "Good effort",
+      "keepGoing": "Keep practising",
+      "score": "Score",
+      "xp": "+{xp} XP",
+      "expected": "Expected",
+      "youSaid": "You said",
+      "source": "Original",
+      "errorsTitle": "What to work on",
+      "noErrors": "No errors found.",
+      "yourRecording": "Your recording",
+      "addedToDeck": "Added to your deck for review: {terms}",
+      "addTerms": "Add terms from this line to a deck"
+    },
+    "ethics": {
+      "prompt": "What should the interpreter do?"
+    },
+    "falseFriends": {
+      "prompt": "What does the highlighted word mean here?"
+    },
+    "speedMatch": {
+      "intro": "Match {pairs} pairs of English and Spanish terms in {seconds} seconds.",
+      "prompt": "Tap the matching pairs",
+      "remaining": "{seconds} seconds left",
+      "timeUp": "Time's up!",
+      "summary": "{matched} of {total} matched, {mistakes} mistakes"
+    },
+    "dose": {
+      "prompt": "Listen and write down the medication details",
+      "summary": "{right} of {total} fields correct",
+      "expected": "Expected: {answer}",
+      "fields": {
+        "drug": "Drug",
+        "dose": "Dose",
+        "frequency": "Frequency",
+        "route": "Route"
+      }
+    },
+    "recordReplay": {
+      "intro": "Choose a dialogue. Hear each line, interpret it aloud, and compare with the reference. The note pad opens beside the drill."
+    },
+    "sight": {
+      "intro": "Choose a form. Read it aloud in Spanish while the timer runs.",
+      "instruction": "Read “{title}” aloud in Spanish",
+      "left": "{seconds} seconds left",
+      "over": "{seconds} seconds over"
+    },
+    "shadowing": {
+      "instruction": "Press record: the audio starts. Repeat it in the same language, a beat behind."
+    },
+    "memory": {
+      "repeat": "Round {round}: listen once, then repeat it word for word",
+      "interpretEs": "Now interpret the same segment into Spanish",
+      "interpretEn": "Now interpret the same segment into English"
+    },
+    "notesEx": {
+      "listenNoteEs": "Listen (about {seconds} s) and take notes. Then interpret into Spanish from your notes.",
+      "listenNoteEn": "Listen (about {seconds} s) and take notes. Then interpret into English from your notes.",
+      "fromMemory": "Round 1, no notes: listen (about {seconds} s), then interpret from memory.",
+      "withNotes": "Round 2, with notes: listen (about {seconds} s), take notes, then interpret.",
+      "compareTitle": "Notes vs memory",
+      "memory": "From memory",
+      "notes": "With notes",
+      "compareNote": "The second passage is longer. If your notes kept the score up, they are working."
+    },
+    "photo": {
+      "instruction": "Listen and take notes on paper, then upload a photo of them.",
+      "choose": "Choose a passage",
+      "seconds": "{seconds} s",
+      "upload": "Take or choose a photo (up to 4)",
+      "selected": "{count, plural, one {# photo selected} other {# photos selected}}",
+      "privacy": "Photos are stored in your private folder. Never photograph real patient information.",
+      "check": "Check my notes",
+      "checking": "Checking…"
+    }
+  },
+  "notesCheck": {
+    "checkMyNotes": "Check my notes",
+    "checking": "Checking…",
+    "nothingToCheck": "There were no numbers, negations or links to check.",
+    "categories": {
+      "number": "Number",
+      "negation": "Negation",
+      "link": "Link"
+    },
+    "status": {
+      "captured": "Captured",
+      "missed": "Missed",
+      "unclear": "Unclear"
+    }
+  },
+  "notes": {
+    "title": "Note-taking",
+    "subtitle": "Lessons, exercises and your note pad.",
+    "toolsTitle": "Note tools",
+    "tools": {
+      "pad": "Pad",
+      "notebook": "Notebook",
+      "symbols": "Symbols"
+    },
+    "lessonsTitle": "Lessons",
+    "exercisesTitle": "Exercises",
+    "lessonNumber": "Lesson {n}",
+    "example": "Example",
+    "exampleSource": "What you hear",
+    "exampleNotes": "One way to note it",
+    "tryOnPad": "Try it on the pad",
+    "nextLesson": "Next lesson"
+  },
+  "pad": {
+    "title": "Note pad",
+    "toolbar": "Pad tools",
+    "pen": "Pen",
+    "highlighter": "Highlighter",
+    "eraser": "Eraser",
+    "select": "Select a symbol",
+    "undo": "Undo",
+    "redo": "Redo",
+    "pageStyle": "Page style",
+    "styles": {
+      "blank": "Blank",
+      "lined": "Lined",
+      "two-column": "Two columns"
+    },
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "addPage": "Add page",
+    "pageOf": "{page}/{total}",
+    "canvasLabel": "Note pad, page {page}. Draw with a stylus, finger or mouse.",
+    "symbolMeaning": "What does this symbol mean?",
+    "saveSymbol": "Save symbol",
+    "selectHint": "Drag a box around a symbol you drew to save it to your symbol bank.",
+    "symbolSaved": "Saved to your symbol bank.",
+    "symbolEmpty": "There is no ink inside that box.",
+    "symbolError": "The symbol could not be saved.",
+    "save": "Save to notebook",
+    "saveError": "The pad could not be saved.",
+    "modeLabel": "Pad mode",
+    "modes": {
+      "practice": "Practice",
+      "exam": "Exam mode"
+    },
+    "examRules": "Exam mode: four blank pages, one pen, no undo, no symbol hints.",
+    "play": "Play",
+    "pause": "Pause",
+    "scrubber": "Playback position",
+    "pages": "Pages",
+    "exportPdf": "Export PDF",
+    "playbackLabel": "Notes replay, page {page}"
+  },
+  "notebook": {
+    "title": "Notebook",
+    "subtitle": "Your past note pads, by date and drill.",
+    "empty": "No saved pads yet. Notes you take during drills appear here.",
+    "freePractice": "Free practice",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "exam": "Exam mode",
+    "delete": "Delete"
+  },
+  "symbols": {
+    "title": "Symbol bank",
+    "subtitle": "Your own symbols, reviewed with spaced repetition.",
+    "drawNew": "Draw a symbol",
+    "practise": "Practise",
+    "empty": "Your symbol bank is empty. Draw a symbol on the pad, select it and save it.",
+    "delete": "Delete {meaning}",
+    "drillTitle": "Symbol drill",
+    "nothingDue": "No symbols are due right now. Come back later.",
+    "modeLabel": "How to answer",
+    "modes": {
+      "pick": "Pick",
+      "draw": "Draw"
+    },
+    "prompt": "Write the symbol for",
+    "pickLabel": "Choose the symbol",
+    "optionN": "Option {n}",
+    "sketchArea": "Sketch area",
+    "clear": "Clear",
+    "reveal": "Show my symbol",
+    "howWell": "How well did you remember it?",
+    "ratings": {
+      "1": "Again",
+      "2": "Hard",
+      "3": "Good",
+      "4": "Easy"
+    }
+  },
+  "levelPage": {
+    "back": "Back to the path",
+    "drills": "Drills at this level",
+    "noDrills": "No drills at this level yet.",
+    "startCheckpoint": "Start checkpoint",
+    "passedWith": "Passed with {score}%"
+  },
+  "checkpoint": {
+    "title": "Level {level} checkpoint",
+    "submit": "Submit answers",
+    "grading": "Grading…",
+    "passed": "Checkpoint passed!",
+    "failed": "Not yet",
+    "score": "You scored {score}%. The pass mark is {pass}%.",
+    "unlocked": "Level {level} is now unlocked.",
+    "retry": "Try again",
+    "backHome": "Back to the path",
+    "alreadyPassed": "You have already passed this checkpoint.",
+    "notYet": "Pass the earlier checkpoints first.",
+    "notReady": "This checkpoint has no content yet.",
+    "mockLater": "The level 5 checkpoint is the full mock exam, which comes in a later phase.",
+    "invalid": "These answers could not be graded.",
+    "prompts": {
+      "term": "Choose the translation",
+      "abbr": "What does this abbreviation stand for?",
+      "ethics": "What should the interpreter do?",
+      "false-friend": "What does the highlighted cognate really mean?"
+    },
+    "intro": {
+      "sight": "Sight-translate each form. You need an average of {pass}% to pass.",
+      "dialogue": "Interpret every line of this dialogue. You need an average of {pass}% to pass."
+    },
+    "describe": {
+      "1": "A quiz on ethics situations and basic terms. Pass mark {pass}%.",
+      "2": "A quiz on terms, abbreviations and false cognates. Pass mark {pass}%.",
+      "3": "Sight-translate the set forms. Pass mark {pass}% on average.",
+      "4": "Interpret a full dialogue, line by line. Pass mark {pass}% on average.",
+      "5": "The full oral mock exam (coming in a later phase)."
+    }
   }
 }

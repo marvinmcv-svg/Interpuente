@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { submitReview } from "@/app/actions/review";
+import { PlayButton } from "@/components/drills/play-button";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { StudyCard } from "@/lib/flashcards";
@@ -104,7 +105,13 @@ export function ReviewSession({ cards: initial }: { cards: StudyCard[] }) {
 
   const p = prompt(card);
   const instruction =
-    card.direction === "abbr" ? t("expandAbbr") : card.direction === "es_en" ? t("translateToEn") : t("translateToEs");
+    card.direction === "abbr"
+      ? t("expandAbbr")
+      : card.direction === "es_en"
+        ? t("translateToEn")
+        : card.direction === "audio"
+          ? t("listenAndSay")
+          : t("translateToEs");
 
   const rate = (value: number) => {
     setError(false);
@@ -152,9 +159,13 @@ export function ReviewSession({ cards: initial }: { cards: StudyCard[] }) {
           {card.term.isFalseCognate && <Badge variant="warning">⚠</Badge>}
         </div>
         <h1 className="text-xl font-black text-muted-foreground">{instruction}</h1>
-        <p className="text-4xl font-black sm:text-5xl" lang={p.lang} data-testid="card-prompt">
-          {p.text}
-        </p>
+        {card.direction === "audio" ? (
+          <PlayButton key={`${card.termId}:audio:${index}`} item={`term:${card.termId}:en`} caption={p.text} lang="en" />
+        ) : (
+          <p className="text-4xl font-black sm:text-5xl" lang={p.lang} data-testid="card-prompt">
+            {p.text}
+          </p>
+        )}
         {revealed && (
           <div className="tile w-full max-w-md p-5" data-testid="card-answer">
             <p className="text-3xl font-black text-secondary" lang={p.answerLang}>

@@ -4,6 +4,10 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Note pads (strokes with per-point timestamps) are saved through server actions.
+    serverActions: { bodySizeLimit: "8mb" },
+  },
   async headers() {
     return [
       {

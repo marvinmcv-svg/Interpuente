@@ -7,11 +7,12 @@ import { cardToRow, previewIntervals, rowToCard, schedule, type CardDirection } 
 import type { Grade } from "ts-fsrs";
 
 /**
- * Card directions available now. The "audio" direction (hear the term, say the
- * translation) needs the text-to-speech adapter and arrives in Phase 2.
+ * Card directions per term. "audio": hear the English term (text-to-speech),
+ * say the Spanish translation aloud, then self-rate. Abbreviations get
+ * "abbreviation → full term" instead, since an abbreviation is read, not heard.
  */
 export function directionsFor(term: Pick<Term, "isAbbreviation">): CardDirection[] {
-  return term.isAbbreviation ? ["en_es", "es_en", "abbr"] : ["en_es", "es_en"];
+  return term.isAbbreviation ? ["en_es", "es_en", "abbr"] : ["en_es", "es_en", "audio"];
 }
 
 export type StudyCard = {
@@ -94,7 +95,7 @@ async function newCards(tx: Tx, userId: string, deckId: string, limit: number) {
   const seen = new Set(existing.map((e) => `${e.termId}:${e.direction}`));
   const out: { direction: CardDirection; term: StudyCard["term"] }[] = [];
   // Introduce one direction per term first (EN→ES), then the others.
-  for (const pass of ["en_es", "es_en", "abbr"] as const) {
+  for (const pass of ["en_es", "es_en", "abbr", "audio"] as const) {
     for (const r of rows) {
       if (out.length >= limit) return out;
       if (!directionsFor(r.term).includes(pass)) continue;

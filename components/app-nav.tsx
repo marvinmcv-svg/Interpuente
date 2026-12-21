@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Home, Layers, Settings, Shield, Zap } from "lucide-react";
+import { BookOpen, Dumbbell, Home, Layers, PenLine, Settings, Shield, Zap } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -9,17 +9,25 @@ import { cn } from "@/lib/utils";
 
 const ITEMS = [
   { href: "/", key: "learn", icon: Home },
-  { href: "/glossary", key: "glossary", icon: BookOpen },
+  { href: "/practice", key: "practice", icon: Dumbbell },
+  { href: "/notes", key: "notes", icon: PenLine },
   { href: "/review", key: "review", icon: Zap },
-  { href: "/decks", key: "decks", icon: Layers },
+  { href: "/glossary", key: "glossary", icon: BookOpen },
 ] as const;
 
+/** Desktop rail: everything. */
 function useItems(isAdmin: boolean) {
   return [
     ...ITEMS,
+    { href: "/decks", key: "decks", icon: Layers } as const,
     ...(isAdmin ? [{ href: "/admin", key: "admin", icon: Shield } as const] : []),
     { href: "/settings", key: "settings", icon: Settings } as const,
   ];
+}
+
+/** Phone tab bar: six slots at most; decks and admin are linked from Settings. */
+function usePhoneItems() {
+  return [...ITEMS, { href: "/settings", key: "settings", icon: Settings } as const];
 }
 
 function isActive(pathname: string, href: string) {
@@ -61,10 +69,10 @@ export function SideNav({ isAdmin }: { isAdmin: boolean }) {
 }
 
 /** Bottom tab bar on phones: big targets, thumb-reachable. */
-export function BottomNav({ isAdmin }: { isAdmin: boolean }) {
+export function BottomNav() {
   const t = useTranslations("nav");
   const pathname = usePathname();
-  const items = useItems(isAdmin);
+  const items = usePhoneItems();
   return (
     <nav
       aria-label={t("main")}
@@ -88,7 +96,7 @@ export function BottomNav({ isAdmin }: { isAdmin: boolean }) {
                 >
                   <Icon className="size-6" aria-hidden />
                 </span>
-                <span className={cn("text-[0.65rem] font-extrabold uppercase", active ? "text-secondary" : "text-muted-foreground")}>
+                <span className={cn("text-[0.6rem] font-extrabold uppercase", active ? "text-secondary" : "text-muted-foreground")}>
                   {t(key)}
                 </span>
               </Link>

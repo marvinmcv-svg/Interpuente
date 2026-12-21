@@ -13,7 +13,7 @@ export async function LearningPath({ current, levels }: { current: number; level
   const t = await getTranslations();
   return (
     <ol aria-label={t("home.pathLabel")} className="flex flex-col items-center gap-7 py-4">
-      {levels.map(({ level, deckId }, i) => {
+      {levels.map(({ level }, i) => {
         const Icon = ICONS[i] ?? BookOpen;
         const status = level < current ? "done" : level === current ? "current" : "locked";
         const name = t(`levels.${level}.name` as "levels.1.name");
@@ -48,10 +48,10 @@ export async function LearningPath({ current, levels }: { current: number; level
                 {t("home.current")}
               </span>
             )}
-            {status !== "locked" && deckId ? (
+            {status !== "locked" ? (
               <Link
-                href={`/review?deck=${deckId}`}
-                aria-label={`${t("home.unit", { level })}: ${name}. ${t("home.studyLevelDeck", { level })}`}
+                href={`/levels/${level}`}
+                aria-label={`${t("home.unit", { level })}: ${name}. ${t("home.openLevel")}`}
                 className="rounded-full outline-none focus-visible:ring-4 focus-visible:ring-ring/50"
               >
                 {node}

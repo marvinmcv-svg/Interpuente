@@ -1,6 +1,6 @@
 /**
  * Seeds original starter content: 50 glossary terms (levels 1–2), shared decks,
- * 3 scenarios and 10 written-mock questions. Safe to run more than once.
+ * scenarios (dialogues, sight translations, ethics) and 10 written-mock questions. Safe to run more than once.
  *
  *   npm run db:seed
  *
@@ -77,7 +77,11 @@ async function main() {
 
   for (const s of seedScenarios) {
     const [existing] = await db.select({ id: scenarios.id }).from(scenarios).where(eq(scenarios.title, s.title));
-    if (existing) continue;
+    if (existing) {
+      // Keep seeded scenarios in step with the seed file (ids stay the same).
+      await db.update(scenarios).set({ ...s }).where(eq(scenarios.id, existing.id));
+      continue;
+    }
     await db.insert(scenarios).values({ ...s, status: "published" });
   }
 

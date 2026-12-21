@@ -12,18 +12,39 @@
     "decks": "Mazos",
     "admin": "Admin",
     "settings": "Ajustes",
-    "main": "Navegación principal"
+    "main": "Navegación principal",
+    "practice": "Práctica",
+    "notes": "Notas",
+    "notebook": "Cuaderno",
+    "symbols": "Banco de símbolos"
   },
   "stats": {
     "level": "Nivel {level}",
-    "due": "{count, plural, =0 {Sin tarjetas pendientes} one {# tarjeta pendiente} other {# tarjetas pendientes}}"
+    "due": "{count, plural, =0 {Sin tarjetas pendientes} one {# tarjeta pendiente} other {# tarjetas pendientes}}",
+    "streak": "{count, plural, =0 {Aún sin racha} one {Racha de # día} other {Racha de # días}}",
+    "xp": "{xp} XP"
   },
   "levels": {
-    "1": { "name": "Fundamentos", "blurb": "El papel del intérprete, la ética y el cuerpo por sistemas." },
-    "2": { "name": "Terminología", "blurb": "Sistemas del cuerpo, abreviaturas, medicamentos y falsos amigos." },
-    "3": { "name": "Traducción a la vista", "blurb": "Lee en voz alta en español formularios en inglés." },
-    "4": { "name": "Consecutiva", "blurb": "Diálogos médico–paciente, memoria y toma de notas." },
-    "5": { "name": "Listo para el examen", "blurb": "Simulacros completos tipo NBCMI." }
+    "1": {
+      "name": "Fundamentos",
+      "blurb": "El papel del intérprete, la ética y el cuerpo por sistemas."
+    },
+    "2": {
+      "name": "Terminología",
+      "blurb": "Sistemas del cuerpo, abreviaturas, medicamentos y falsos amigos."
+    },
+    "3": {
+      "name": "Traducción a la vista",
+      "blurb": "Lee en voz alta en español formularios en inglés."
+    },
+    "4": {
+      "name": "Consecutiva",
+      "blurb": "Diálogos médico–paciente, memoria y toma de notas."
+    },
+    "5": {
+      "name": "Listo para el examen",
+      "blurb": "Simulacros completos tipo NBCMI."
+    }
   },
   "home": {
     "unit": "Nivel {level}",
@@ -35,7 +56,11 @@
     "locked": "Bloqueado",
     "lockedHint": "Aprueba la prueba del Nivel {level} (80 %) para desbloquearlo.",
     "studyLevelDeck": "Estudiar términos del nivel {level}",
-    "pathLabel": "Ruta de aprendizaje"
+    "pathLabel": "Ruta de aprendizaje",
+    "openLevel": "Abrir nivel",
+    "suggested": "Ejercicio sugerido",
+    "streakToday": "Hoy ya practicó",
+    "streakKeep": "Practique hoy para mantener su racha"
   },
   "login": {
     "title": "Hola de nuevo",
@@ -133,16 +158,27 @@
       "minutes": "{n} min",
       "hours": "{n} h",
       "days": "{n} d"
-    }
+    },
+    "listenAndSay": "Escuche y dígalo en español"
   },
   "admin": {
     "title": "Admin",
-    "tabs": { "review": "Revisión", "import": "Importar", "generate": "Generar", "users": "Usuarios", "spend": "Gasto de IA" },
+    "tabs": {
+      "review": "Revisión",
+      "import": "Importar",
+      "generate": "Generar",
+      "users": "Usuarios",
+      "spend": "Gasto de IA"
+    },
     "reviewTitle": "Borradores pendientes de revisión",
     "reviewEmpty": "No hay borradores para revisar.",
     "publish": "Publicar",
     "reject": "Rechazar",
-    "kind": { "terms": "Términos", "scenarios": "Escenarios", "exam_items": "Preguntas de examen" },
+    "kind": {
+      "terms": "Términos",
+      "scenarios": "Escenarios",
+      "exam_items": "Preguntas de examen"
+    },
     "importTitle": "Importar un lote de contenido",
     "importHelp": "Pega CSV o JSON, o elige un archivo. Lo importado llega como borrador para revisión.",
     "importKind": "Tipo de contenido",
@@ -195,7 +231,8 @@
     "account": "Cuenta",
     "signedInAs": "Sesión iniciada como {email}",
     "about": "Acerca de",
-    "notACourse": "InterPuente es una herramienta de práctica. No reemplaza el curso de 40 horas de interpretación médica que exige la certificación."
+    "notACourse": "InterPuente es una herramienta de práctica. No reemplaza el curso de 40 horas de interpretación médica que exige la certificación.",
+    "more": "Más"
   },
   "offline": {
     "title": "Sin conexión",
@@ -206,5 +243,330 @@
     "generic": "Algo salió mal. Inténtalo de nuevo.",
     "notFound": "No se encontró la página.",
     "home": "Ir al inicio"
+  },
+  "drillNames": {
+    "ethics": "Casos de ética",
+    "shadowing": "Shadowing (eco)",
+    "speed-match": "Parejas contra reloj",
+    "false-friends": "Trampa de falsos amigos",
+    "catch-the-dose": "Atrape la dosis",
+    "memory-span": "Memoria",
+    "sight-translation": "Traducción a la vista",
+    "record-replay": "Grabar y escuchar",
+    "symbol-drill": "Repaso de símbolos",
+    "read-back": "Anotar y reproducir",
+    "photo-review": "Revisión por foto",
+    "growing-segments": "Segmentos crecientes",
+    "notes-vs-memory": "Notas o memoria",
+    "notes-check": "Revisión de notas",
+    "notes-vs-memory-memory": "Notas o memoria (memoria)",
+    "notes-vs-memory-notes": "Notas o memoria (notas)"
+  },
+  "drillBlurbs": {
+    "ethics": "Elija la acción correcta en situaciones difíciles.",
+    "shadowing": "Repita el audio un instante después.",
+    "speed-match": "Una términos en inglés y español contra reloj.",
+    "false-friends": "Detecte el falso cognado.",
+    "catch-the-dose": "Anote fármaco, dosis, frecuencia y vía.",
+    "memory-span": "Repita y luego interprete segmentos cada vez más largos.",
+    "sight-translation": "Lea en voz alta en español un formulario en inglés.",
+    "record-replay": "Interprete un diálogo línea por línea.",
+    "symbol-drill": "Repase sus propios símbolos.",
+    "read-back": "Tome notas y luego interprete a partir de ellas.",
+    "photo-review": "Revise una foto de sus notas en papel.",
+    "growing-segments": "De 15 segundos a más de un minuto.",
+    "notes-vs-memory": "Vea cuánto le ayudan sus notas."
+  },
+  "practice": {
+    "title": "Práctica",
+    "subtitle": "Ejercicios y juegos para su nivel.",
+    "levelOne": "Nivel {level}",
+    "levelRange": "Niveles {from}–{to}",
+    "locked": "se desbloquea en el nivel {level}",
+    "lockedNotice": "{drill} se desbloquea en el nivel {level}. Apruebe sus evaluaciones para llegar."
+  },
+  "weekly": {
+    "title": "Esta semana",
+    "drills": "Ejercicios",
+    "xp": "XP",
+    "average": "Promedio",
+    "commonErrors": "Errores más comunes",
+    "noErrors": "Sin errores registrados esta semana."
+  },
+  "drills": {
+    "close": "Cerrar",
+    "play": "Reproducir",
+    "replay": "Escuchar otra vez",
+    "playing": "Reproduciendo…",
+    "playedOnce": "Escuchado (solo una vez)",
+    "showText": "Mostrar texto",
+    "hideText": "Ocultar texto",
+    "record": "Grabar",
+    "stop": "Detener",
+    "seconds": "{n} s",
+    "reRecord": "Grabar de nuevo",
+    "submit": "Revisar mi interpretación",
+    "scoring": "Evaluando…",
+    "continue": "Continuar",
+    "next": "Siguiente",
+    "finish": "Terminar",
+    "check": "Comprobar",
+    "start": "Empezar",
+    "playAgain": "Jugar otra vez",
+    "tryAnother": "Probar otro",
+    "correct": "¡Correcto!",
+    "incorrect": "No del todo",
+    "chooseAnswer": "Elija una respuesta",
+    "noContent": "Todavía no hay nada que practicar aquí.",
+    "doneTitle": "¡Muy bien!",
+    "doneScore": "{correct} de {total} correctas",
+    "averageScore": "Puntuación media: {score}/100",
+    "stepOf": "{step} de {total}",
+    "scenarioMeta": "Nivel {level} · {lines} líneas",
+    "showNotes": "Mostrar notas",
+    "hideNotes": "Ocultar notas",
+    "interpretIntoEs": "{speaker}: interprete al español",
+    "interpretIntoEn": "{speaker}: interprete al inglés",
+    "errors": {
+      "capReached": "Alcanzó el límite mensual de IA. Pida a Marvin que lo aumente.",
+      "notConfigured": "Esta función aún no está configurada (falta el proveedor de voz).",
+      "micDenied": "Se bloqueó el acceso al micrófono. Permítalo en la configuración del navegador.",
+      "unsupported": "Este navegador no permite grabar.",
+      "audio": "No se pudo reproducir el audio.",
+      "failed": "Algo salió mal. Inténtelo de nuevo."
+    },
+    "errorTypes": {
+      "omission": "Omisión",
+      "addition": "Adición",
+      "substitution": "Sustitución",
+      "register": "Registro"
+    },
+    "result": {
+      "great": "¡Excelente!",
+      "good": "Buen intento",
+      "keepGoing": "Siga practicando",
+      "score": "Puntuación",
+      "xp": "+{xp} XP",
+      "expected": "Esperado",
+      "youSaid": "Usted dijo",
+      "source": "Original",
+      "errorsTitle": "Qué mejorar",
+      "noErrors": "No se encontraron errores.",
+      "yourRecording": "Su grabación",
+      "addedToDeck": "Se agregó a su mazo para repasar: {terms}",
+      "addTerms": "Agregar términos de esta línea a un mazo"
+    },
+    "ethics": {
+      "prompt": "¿Qué debe hacer el intérprete?"
+    },
+    "falseFriends": {
+      "prompt": "¿Qué significa aquí la palabra resaltada?"
+    },
+    "speedMatch": {
+      "intro": "Una {pairs} parejas de términos en inglés y español en {seconds} segundos.",
+      "prompt": "Toque las parejas",
+      "remaining": "Quedan {seconds} segundos",
+      "timeUp": "¡Se acabó el tiempo!",
+      "summary": "{matched} de {total} unidas, {mistakes} errores"
+    },
+    "dose": {
+      "prompt": "Escuche y anote los datos del medicamento",
+      "summary": "{right} de {total} campos correctos",
+      "expected": "Esperado: {answer}",
+      "fields": {
+        "drug": "Fármaco",
+        "dose": "Dosis",
+        "frequency": "Frecuencia",
+        "route": "Vía"
+      }
+    },
+    "recordReplay": {
+      "intro": "Elija un diálogo. Escuche cada línea, interprétela en voz alta y compárela con la referencia. El bloc de notas se abre al lado."
+    },
+    "sight": {
+      "intro": "Elija un formulario. Léalo en voz alta en español mientras corre el tiempo.",
+      "instruction": "Lea «{title}» en voz alta en español",
+      "left": "Quedan {seconds} segundos",
+      "over": "{seconds} segundos de más"
+    },
+    "shadowing": {
+      "instruction": "Pulse grabar: empieza el audio. Repítalo en el mismo idioma, un instante después."
+    },
+    "memory": {
+      "repeat": "Ronda {round}: escuche una vez y repítalo palabra por palabra",
+      "interpretEs": "Ahora interprete el mismo segmento al español",
+      "interpretEn": "Ahora interprete el mismo segmento al inglés"
+    },
+    "notesEx": {
+      "listenNoteEs": "Escuche (unos {seconds} s) y tome notas. Luego interprete al español a partir de sus notas.",
+      "listenNoteEn": "Escuche (unos {seconds} s) y tome notas. Luego interprete al inglés a partir de sus notas.",
+      "fromMemory": "Ronda 1, sin notas: escuche (unos {seconds} s) e interprete de memoria.",
+      "withNotes": "Ronda 2, con notas: escuche (unos {seconds} s), tome notas e interprete.",
+      "compareTitle": "Notas o memoria",
+      "memory": "De memoria",
+      "notes": "Con notas",
+      "compareNote": "El segundo pasaje es más largo. Si sus notas mantuvieron la puntuación, están funcionando."
+    },
+    "photo": {
+      "instruction": "Escuche y tome notas en papel; luego suba una foto.",
+      "choose": "Elija un pasaje",
+      "seconds": "{seconds} s",
+      "upload": "Tome o elija una foto (hasta 4)",
+      "selected": "{count, plural, one {# foto seleccionada} other {# fotos seleccionadas}}",
+      "privacy": "Las fotos se guardan en su carpeta privada. Nunca fotografíe datos reales de pacientes.",
+      "check": "Revisar mis notas",
+      "checking": "Revisando…"
+    }
+  },
+  "notesCheck": {
+    "checkMyNotes": "Revisar mis notas",
+    "checking": "Revisando…",
+    "nothingToCheck": "No había números, negaciones ni conectores que revisar.",
+    "categories": {
+      "number": "Número",
+      "negation": "Negación",
+      "link": "Conector"
+    },
+    "status": {
+      "captured": "Anotado",
+      "missed": "Faltó",
+      "unclear": "Dudoso"
+    }
+  },
+  "notes": {
+    "title": "Toma de notas",
+    "subtitle": "Lecciones, ejercicios y su bloc de notas.",
+    "toolsTitle": "Herramientas de notas",
+    "tools": {
+      "pad": "Bloc",
+      "notebook": "Cuaderno",
+      "symbols": "Símbolos"
+    },
+    "lessonsTitle": "Lecciones",
+    "exercisesTitle": "Ejercicios",
+    "lessonNumber": "Lección {n}",
+    "example": "Ejemplo",
+    "exampleSource": "Lo que oye",
+    "exampleNotes": "Una forma de anotarlo",
+    "tryOnPad": "Pruébelo en el bloc",
+    "nextLesson": "Siguiente lección"
+  },
+  "pad": {
+    "title": "Bloc de notas",
+    "toolbar": "Herramientas del bloc",
+    "pen": "Bolígrafo",
+    "highlighter": "Resaltador",
+    "eraser": "Borrador",
+    "select": "Seleccionar un símbolo",
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "pageStyle": "Tipo de página",
+    "styles": {
+      "blank": "En blanco",
+      "lined": "Rayada",
+      "two-column": "Dos columnas"
+    },
+    "prevPage": "Página anterior",
+    "nextPage": "Página siguiente",
+    "addPage": "Agregar página",
+    "pageOf": "{page}/{total}",
+    "canvasLabel": "Bloc de notas, página {page}. Escriba con lápiz digital, dedo o ratón.",
+    "symbolMeaning": "¿Qué significa este símbolo?",
+    "saveSymbol": "Guardar símbolo",
+    "selectHint": "Trace un recuadro alrededor de un símbolo que dibujó para guardarlo en su banco.",
+    "symbolSaved": "Guardado en su banco de símbolos.",
+    "symbolEmpty": "No hay tinta dentro de ese recuadro.",
+    "symbolError": "No se pudo guardar el símbolo.",
+    "save": "Guardar en el cuaderno",
+    "saveError": "No se pudo guardar el bloc.",
+    "modeLabel": "Modo del bloc",
+    "modes": {
+      "practice": "Práctica",
+      "exam": "Modo examen"
+    },
+    "examRules": "Modo examen: cuatro páginas en blanco, un bolígrafo, sin deshacer, sin ayudas de símbolos.",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "scrubber": "Posición de la reproducción",
+    "pages": "Páginas",
+    "exportPdf": "Exportar PDF",
+    "playbackLabel": "Reproducción de notas, página {page}"
+  },
+  "notebook": {
+    "title": "Cuaderno",
+    "subtitle": "Sus blocs anteriores, por fecha y ejercicio.",
+    "empty": "Aún no hay blocs guardados. Las notas que tome en los ejercicios aparecen aquí.",
+    "freePractice": "Práctica libre",
+    "pages": "{count, plural, one {# página} other {# páginas}}",
+    "exam": "Modo examen",
+    "delete": "Eliminar"
+  },
+  "symbols": {
+    "title": "Banco de símbolos",
+    "subtitle": "Sus propios símbolos, repasados con repetición espaciada.",
+    "drawNew": "Dibujar un símbolo",
+    "practise": "Practicar",
+    "empty": "Su banco de símbolos está vacío. Dibuje un símbolo en el bloc, selecciónelo y guárdelo.",
+    "delete": "Eliminar {meaning}",
+    "drillTitle": "Repaso de símbolos",
+    "nothingDue": "No hay símbolos pendientes ahora. Vuelva más tarde.",
+    "modeLabel": "Cómo responder",
+    "modes": {
+      "pick": "Elegir",
+      "draw": "Dibujar"
+    },
+    "prompt": "Escriba el símbolo de",
+    "pickLabel": "Elija el símbolo",
+    "optionN": "Opción {n}",
+    "sketchArea": "Zona de dibujo",
+    "clear": "Borrar",
+    "reveal": "Ver mi símbolo",
+    "howWell": "¿Qué tan bien lo recordó?",
+    "ratings": {
+      "1": "Otra vez",
+      "2": "Difícil",
+      "3": "Bien",
+      "4": "Fácil"
+    }
+  },
+  "levelPage": {
+    "back": "Volver al camino",
+    "drills": "Ejercicios de este nivel",
+    "noDrills": "Aún no hay ejercicios en este nivel.",
+    "startCheckpoint": "Empezar evaluación",
+    "passedWith": "Aprobado con {score} %"
+  },
+  "checkpoint": {
+    "title": "Evaluación del nivel {level}",
+    "submit": "Enviar respuestas",
+    "grading": "Calificando…",
+    "passed": "¡Evaluación aprobada!",
+    "failed": "Todavía no",
+    "score": "Obtuvo {score} %. Se aprueba con {pass} %.",
+    "unlocked": "El nivel {level} ya está desbloqueado.",
+    "retry": "Intentar de nuevo",
+    "backHome": "Volver al camino",
+    "alreadyPassed": "Ya aprobó esta evaluación.",
+    "notYet": "Primero apruebe las evaluaciones anteriores.",
+    "notReady": "Esta evaluación aún no tiene contenido.",
+    "mockLater": "La evaluación del nivel 5 es el examen simulado completo, que llega en una fase posterior.",
+    "invalid": "No se pudieron calificar estas respuestas.",
+    "prompts": {
+      "term": "Elija la traducción",
+      "abbr": "¿Qué significa esta abreviatura?",
+      "ethics": "¿Qué debe hacer el intérprete?",
+      "false-friend": "¿Qué significa en realidad el cognado resaltado?"
+    },
+    "intro": {
+      "sight": "Traduzca a la vista cada formulario. Necesita un promedio de {pass} % para aprobar.",
+      "dialogue": "Interprete cada línea de este diálogo. Necesita un promedio de {pass} % para aprobar."
+    },
+    "describe": {
+      "1": "Un cuestionario sobre situaciones de ética y términos básicos. Se aprueba con {pass} %.",
+      "2": "Un cuestionario sobre términos, abreviaturas y falsos cognados. Se aprueba con {pass} %.",
+      "3": "Traduzca a la vista los formularios asignados. Se aprueba con {pass} % de promedio.",
+      "4": "Interprete un diálogo completo, línea por línea. Se aprueba con {pass} % de promedio.",
+      "5": "El examen oral simulado completo (llega en una fase posterior)."
+    }
   }
 }

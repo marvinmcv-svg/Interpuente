@@ -90,6 +90,150 @@ export type SeedScenario = {
   lines: ScenarioLine[];
 };
 
+type EthicsCase = {
+  title: string;
+  setting: string;
+  situation: [string, string];
+  best: [string, string];
+  others: [string, string][];
+  explanation: [string, string];
+};
+
+/**
+ * Ethics scenarios are stored as scenario lines with fixed speakers:
+ * "Situation", one "Best action", several "Other action", and "Explanation".
+ * text is English; reference_translation is the Spanish version.
+ */
+function ethicsScenarios(): SeedScenario[] {
+  const line = (speaker: string, [en, es]: [string, string]): ScenarioLine => ({
+    speaker,
+    language: "en",
+    text: en,
+    reference_translation: es,
+  });
+  return ETHICS_CASES.map((c) => ({
+    title: c.title,
+    type: "ethics",
+    level: 1,
+    setting: c.setting,
+    regionalVariant: null,
+    lines: [
+      line("Situation", c.situation),
+      line("Best action", c.best),
+      ...c.others.map((o) => line("Other action", o)),
+      line("Explanation", c.explanation),
+    ],
+  }));
+}
+
+const ETHICS_CASES: EthicsCase[] = [
+  {
+    title: "A relative asks for the results",
+    setting: "Clinic waiting room, after an appointment",
+    situation: [
+      "After an appointment you interpreted, the patient's adult daughter stops you in the waiting room and asks what the doctor said about her mother's biopsy. The patient is not with her.",
+      "Después de una cita que usted interpretó, la hija adulta de la paciente lo detiene en la sala de espera y le pregunta qué dijo el médico sobre la biopsia de su madre. La paciente no está con ella.",
+    ],
+    best: [
+      "Politely explain that you cannot share anything from the session and suggest she speak with her mother or the care team.",
+      "Explicarle con cortesía que no puede compartir nada de la consulta y sugerirle que hable con su madre o con el equipo médico.",
+    ],
+    others: [
+      ["Give her a short, general summary so she can support her mother.", "Darle un resumen breve y general para que pueda apoyar a su madre."],
+      ["Tell her the results are good news, since they were.", "Decirle que los resultados son buenas noticias, ya que lo fueron."],
+      ["Take her to the doctor and interpret while the doctor decides what to share.", "Llevarla con el médico e interpretar mientras el médico decide qué compartir."],
+    ],
+    explanation: [
+      "Everything said in an encounter is confidential. Only the patient or the care team, following their own rules, can decide what to share with family.",
+      "Todo lo dicho en una consulta es confidencial. Solo la paciente o el equipo médico, según sus propias normas, pueden decidir qué compartir con la familia.",
+    ],
+  },
+  {
+    title: "The patient asks for your advice",
+    setting: "Exam room, the doctor has stepped out",
+    situation: [
+      "The doctor leaves the room for a moment. The patient turns to you and asks: \"Between us, would you have this surgery if you were me?\"",
+      "El médico sale un momento de la sala. El paciente se vuelve hacia usted y le pregunta: \"Entre nosotros, ¿usted se haría esta cirugía si fuera yo?\"",
+    ],
+    best: [
+      "Say kindly that you cannot give advice, and offer to help the patient ask the doctor that question when they return.",
+      "Decirle con amabilidad que no puede dar consejos y ofrecerle ayuda para hacerle esa pregunta al médico cuando regrese.",
+    ],
+    others: [
+      ["Share your honest opinion, since the doctor is not in the room.", "Dar su opinión sincera, ya que el médico no está en la sala."],
+      ["Tell the patient about a relative who had the same surgery.", "Contarle al paciente sobre un familiar que tuvo la misma cirugía."],
+      ["Stay silent and look at your phone until the doctor returns.", "Quedarse en silencio y mirar el teléfono hasta que regrese el médico."],
+    ],
+    explanation: [
+      "Interpreters do not give medical advice or personal opinions. Redirecting the question to the provider respects the patient and keeps your role clear.",
+      "Los intérpretes no dan consejos médicos ni opiniones personales. Redirigir la pregunta al proveedor respeta al paciente y mantiene claro su papel.",
+    ],
+  },
+  {
+    title: "You know the patient",
+    setting: "Hospital admission",
+    situation: [
+      "You arrive for an assignment and recognize the patient: she is your neighbor and a friend of your family.",
+      "Llega a un servicio y reconoce a la paciente: es su vecina y amiga de su familia.",
+    ],
+    best: [
+      "Tell the staff and the patient about the relationship and let them decide whether to use another interpreter.",
+      "Informar al personal y a la paciente sobre la relación y dejar que decidan si usan a otro intérprete.",
+    ],
+    others: [
+      ["Interpret without saying anything; you can stay neutral.", "Interpretar sin decir nada; usted puede mantenerse neutral."],
+      ["Leave without explanation so nobody feels uncomfortable.", "Irse sin dar explicaciones para que nadie se sienta incómodo."],
+      ["Interpret, then reassure her later that you will keep her secrets.", "Interpretar y después asegurarle que guardará sus secretos."],
+    ],
+    explanation: [
+      "A personal relationship is a possible conflict of interest. Disclosing it lets the patient and the team choose freely.",
+      "Una relación personal es un posible conflicto de intereses. Declararla permite que la paciente y el equipo decidan libremente.",
+    ],
+  },
+  {
+    title: "A term you don't know",
+    setting: "Specialist consultation",
+    situation: [
+      "The cardiologist uses a term you have never heard and you are not sure how to render it.",
+      "El cardiólogo usa un término que usted nunca ha oído y no está seguro de cómo interpretarlo.",
+    ],
+    best: [
+      "Tell both parties you are asking for clarification, then ask the cardiologist to explain the term.",
+      "Avisar a ambas partes que va a pedir una aclaración y luego pedirle al cardiólogo que explique el término.",
+    ],
+    others: [
+      ["Guess the closest word and keep going so the visit isn't interrupted.", "Adivinar la palabra más parecida y seguir para no interrumpir la consulta."],
+      ["Skip the term; the rest of the sentence is clear enough.", "Omitir el término; el resto de la oración se entiende bastante."],
+      ["Look it up on your phone in silence while the doctor waits.", "Buscarlo en el teléfono en silencio mientras el médico espera."],
+    ],
+    explanation: [
+      "Accuracy comes first. Interrupting transparently to clarify is better than guessing or omitting, and both parties should know why you intervened.",
+      "La exactitud es lo primero. Interrumpir de forma transparente para aclarar es mejor que adivinar u omitir, y ambas partes deben saber por qué intervino.",
+    ],
+  },
+  {
+    title: "A cultural misunderstanding",
+    setting: "Pediatric visit",
+    situation: [
+      "The mother says she treated her baby's \"empacho\" at home. The pediatrician clearly doesn't understand and starts to move on.",
+      "La madre dice que le curó el \"empacho\" al bebé en casa. Es evidente que el pediatra no entiende y empieza a cambiar de tema.",
+    ],
+    best: [
+      "Interpret what was said, then tell both parties that the term may need explaining and suggest the pediatrician ask the mother about it.",
+      "Interpretar lo que se dijo y luego avisar a ambas partes que el término quizá necesite explicación, y sugerir que el pediatra le pregunte a la madre.",
+    ],
+    others: [
+      ["Explain the home remedy to the doctor yourself in detail.", "Explicarle usted mismo al médico el remedio casero en detalle."],
+      ["Leave it out; folk illnesses are not medically relevant.", "No mencionarlo; las enfermedades populares no son relevantes para la medicina."],
+      ["Tell the mother privately that she should not use home remedies.", "Decirle a la madre en privado que no debe usar remedios caseros."],
+    ],
+    explanation: [
+      "As a cultural mediator you flag a possible misunderstanding and help the parties talk to each other directly. You don't take over the explanation or judge the practice.",
+      "Como mediador cultural, usted señala un posible malentendido y ayuda a que las partes hablen entre sí. No se apropia de la explicación ni juzga la práctica.",
+    ],
+  },
+];
+
 export const seedScenarios: SeedScenario[] = [
   {
     title: "Chest pain at triage",
@@ -119,25 +263,32 @@ export const seedScenarios: SeedScenario[] = [
       { speaker: "Form", language: "en", text: "Seek care right away if you notice redness that spreads, pus, or a fever over 100.4°F.", reference_translation: "Busque atención de inmediato si nota enrojecimiento que se extiende, pus o fiebre de más de 100.4 °F." },
     ],
   },
+  ...ethicsScenarios(),
   {
-    title: "A relative asks for the results",
-    type: "ethics",
-    level: 1,
-    setting: "Clinic waiting room, after an appointment",
+    title: "Prescription label: blood thinner",
+    type: "sight_translation",
+    level: 3,
+    setting: "Pharmacy label and leaflet",
     regionalVariant: null,
     lines: [
-      {
-        speaker: "Situation",
-        language: "en",
-        text: "After an appointment you interpreted, the patient's adult daughter stops you in the waiting room and asks what the doctor said about her mother's biopsy. The patient is not with her.",
-        reference_translation: "Después de una cita que usted interpretó, la hija adulta de la paciente lo detiene en la sala de espera y le pregunta qué dijo el médico sobre la biopsia de su madre. La paciente no está con ella.",
-      },
-      {
-        speaker: "Best action",
-        language: "en",
-        text: "Politely explain that you cannot share anything from the session and suggest she speak with her mother or the care team.",
-        reference_translation: "Explicarle con cortesía que no puede compartir nada de la consulta y sugerirle que hable con su madre o con el equipo médico.",
-      },
+      { speaker: "Form", language: "en", text: "Warfarin 5 mg tablets. Take one tablet by mouth once a day in the evening.", reference_translation: "Warfarina, tabletas de 5 mg. Tome una tableta por vía oral una vez al día, en la noche." },
+      { speaker: "Form", language: "en", text: "Do not take aspirin or ibuprofen unless your doctor tells you to.", reference_translation: "No tome aspirina ni ibuprofeno a menos que su médico se lo indique." },
+      { speaker: "Form", language: "en", text: "Keep your diet steady. Large changes in leafy green vegetables can change how this medicine works.", reference_translation: "Mantenga una alimentación constante. Los cambios grandes en la cantidad de verduras de hoja verde pueden cambiar el efecto de este medicamento." },
+      { speaker: "Form", language: "en", text: "Call your doctor right away if you have unusual bleeding, black stools, or a severe headache.", reference_translation: "Llame a su médico de inmediato si tiene un sangrado fuera de lo normal, heces negras o un dolor de cabeza fuerte." },
+    ],
+  },
+  {
+    title: "Follow-up for high blood pressure",
+    type: "dialogue",
+    level: 4,
+    setting: "Primary care clinic",
+    regionalVariant: "caribbean",
+    lines: [
+      { speaker: "Doctor", language: "en", text: "Your blood pressure today is 150 over 95, which is still high.", reference_translation: "Su presión hoy está en 150 sobre 95, que todavía está alta." },
+      { speaker: "Patient", language: "es", text: "Es que a veces se me olvida tomarme la pastilla por la mañana.", reference_translation: "The thing is, sometimes I forget to take my pill in the morning." },
+      { speaker: "Doctor", language: "en", text: "Try keeping the pill bottle next to your toothbrush, so you see it every morning.", reference_translation: "Trate de dejar el frasco de pastillas al lado del cepillo de dientes, para que lo vea todas las mañanas." },
+      { speaker: "Patient", language: "es", text: "Está bien. ¿Y puedo seguir comiendo con sal?", reference_translation: "Okay. And can I keep eating salty food?" },
+      { speaker: "Doctor", language: "en", text: "Cut down on salt as much as you can, and come back in four weeks so we can check it again.", reference_translation: "Reduzca la sal todo lo que pueda y regrese en cuatro semanas para volver a revisarla." },
     ],
   },
 ];

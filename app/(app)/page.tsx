@@ -1,5 +1,5 @@
 import { and, eq, isNull } from "drizzle-orm";
-import { NotebookText, Zap } from "lucide-react";
+import { Dumbbell, Flame, NotebookText, Zap } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { LearningPath } from "@/components/learning-path";
@@ -8,14 +8,18 @@ import { withUser } from "@/db";
 import { decks } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
 import { countDue } from "@/lib/flashcards";
+import { streakDays, suggestedDrill, unlockedLevel } from "@/lib/progress";
+import { DRILL_ICONS, DRILL_TONES } from "@/components/drills/drill-icon";
 import { cn } from "@/lib/utils";
 
 export default async function HomePage() {
   const user = await requireUser();
   const t = await getTranslations();
   const level = user.profile.currentLevel;
-  const { due, levelDecks } = await withUser(user.id, async (tx) => ({
+  const { due, levelDecks, drill, streak } = await withUser(user.id, async (tx) => ({
     due: await countDue(tx, user.id),
+    drill: await suggestedDrill(tx, user.id, unlockedLevel(user.profile)),
+    streak: await streakDays(tx, user.id, user.profile.timeZone),
     levelDecks: await tx
       .select({ id: decks.id, level: decks.level })
       .from(decks)
@@ -62,6 +66,36 @@ export default async function HomePage() {
           {due > 0 ? t("home.startReview") : t("home.browseGlossary")}
         </Link>
       </section>
+
+      {/* Suggested drill and streak */}
+      <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
+        <Link
+          href={`/practice/${drill.id}`}
+          className="tile flex items-center gap-4 p-5 outline-none hover:bg-muted focus-visible:ring-4 focus-visible:ring-ring/40"
+          data-testid="suggested-drill"
+        >
+          {(() => {
+            const Icon = DRILL_ICONS[drill.id] ?? Dumbbell;
+            return (
+              <span className={cn("press flex size-14 shrink-0 items-center justify-center rounded-2xl", DRILL_TONES[drill.id])}>
+                <Icon className="size-8" aria-hidden />
+              </span>
+            );
+          })()}
+          <span className="flex flex-col">
+            <span className="text-xs font-black uppercase tracking-wide text-muted-foreground">{t("home.suggested")}</span>
+            <span className="text-lg font-black">{t(`drillNames.${drill.id}`)}</span>
+            <span className="text-sm font-semibold text-muted-foreground">{t(`drillBlurbs.${drill.id}`)}</span>
+          </span>
+        </Link>
+        <section className="tile flex items-center gap-3 p-5" aria-label={t("stats.streak", { count: streak.days })}>
+          <Flame className={cn("size-10", streak.today ? "fill-streak/30 text-streak" : "text-muted-foreground")} aria-hidden />
+          <span className="flex flex-col">
+            <span className="text-2xl font-black">{streak.days}</span>
+            <span className="text-sm font-semibold text-muted-foreground">{streak.today ? t("home.streakToday") : t("home.streakKeep")}</span>
+          </span>
+        </section>
+      </div>
 
       <LearningPath current={level} levels={levels} />
     </div>

@@ -80,13 +80,25 @@ export type DrillError = {
   source_span: string;
   learner_span: string;
   note: string;
+  /** Notes checks (photo review, pad review): what kind of item was missed. */
+  category?: "number" | "negation" | "link";
 };
 
+/**
+ * One point of a handwritten stroke. x and y are in page units (a page is
+ * 1000 units wide and 1414 tall), p is pen pressure 0–1, and t is milliseconds
+ * relative to the start of the drill audio (or of the pad, when there is none).
+ */
 export type StrokePoint = { x: number; y: number; p: number; t: number };
 export type Stroke = {
+  id: string;
   tool: "pen" | "highlighter" | "eraser";
   page: number;
+  /** Base line width in page units. */
+  width?: number;
   points: StrokePoint[];
+  /** Set when the stroke was erased, at this time (ms, same clock as points). */
+  erasedAt?: number;
 };
 
 export type LiveLine = {
@@ -107,6 +119,8 @@ export const profiles = pgTable("profiles", {
   role: userRole("role").notNull().default("learner"),
   currentLevel: smallint("current_level").notNull().default(1),
   uiLanguage: uiLanguage("ui_language").notNull().default("en"),
+  /** IANA time zone from the learner's browser; used for daily streaks. */
+  timeZone: text("time_zone").notNull().default("UTC"),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),
@@ -256,10 +270,18 @@ export const attempts = pgTable(
       onDelete: "set null",
     }),
     drillType: text("drill_type").notNull(),
+    /** What was practised, e.g. "scenario:<id>:<line>" or "content:<set>:<item>". */
+    itemKey: text("item_key"),
+    /** Source and reference as they were at the time (content can change later). */
+    sourceText: text("source_text"),
+    referenceText: text("reference_text"),
+    sourceLang: text("source_lang"),
+    targetLang: text("target_lang"),
     recordingPath: text("recording_path"),
     transcript: text("transcript"),
     errors: jsonb("errors").$type<DrillError[]>().notNull().default([]),
     score: real("score"),
+    xp: integer("xp").notNull().default(0),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),
@@ -267,21 +289,31 @@ export const attempts = pgTable(
   (t) => [index("attempts_user_idx").on(t.userId, t.createdAt)],
 ).enableRLS();
 
-export const notePads = pgTable("note_pads", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: uuid("user_id")
-    .notNull()
-    .references(() => profiles.id, { onDelete: "cascade" }),
-  attemptId: uuid("attempt_id").references(() => attempts.id, {
-    onDelete: "set null",
-  }),
-  mode: notePadMode("mode").notNull().default("practice"),
-  strokes: jsonb("strokes").$type<Stroke[]>().notNull().default([]),
-  pageCount: smallint("page_count").notNull().default(1),
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .notNull()
-    .defaultNow(),
-}).enableRLS();
+export const notePads = pgTable(
+  "note_pads",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    attemptId: uuid("attempt_id").references(() => attempts.id, {
+      onDelete: "set null",
+    }),
+    mode: notePadMode("mode").notNull().default("practice"),
+    /** Drill the pad was used with (null for free practice). */
+    drillType: text("drill_type"),
+    /** Audio the strokes are synced to, e.g. "scenario:<id>:<line>". */
+    itemKey: text("item_key"),
+    pageStyle: text("page_style").notNull().default("blank"),
+    strokes: jsonb("strokes").$type<Stroke[]>().notNull().default([]),
+    pageCount: smallint("page_count").notNull().default(1),
+    durationMs: integer("duration_ms").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [index("note_pads_user_idx").on(t.userId, t.createdAt)],
+).enableRLS();
 
 export const symbols = pgTable("symbols", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -292,6 +324,17 @@ export const symbols = pgTable("symbols", {
   imagePath: text("image_path"),
   strokes: jsonb("strokes").$type<Stroke[]>(),
   example: text("example"),
+  // FSRS state for the symbol drill (same meaning as in card_states).
+  due: timestamp("due", { withTimezone: true }).notNull().defaultNow(),
+  stability: real("stability").notNull().default(0),
+  difficulty: real("difficulty").notNull().default(0),
+  elapsedDays: integer("elapsed_days").notNull().default(0),
+  scheduledDays: integer("scheduled_days").notNull().default(0),
+  learningSteps: integer("learning_steps").notNull().default(0),
+  reps: integer("reps").notNull().default(0),
+  lapses: integer("lapses").notNull().default(0),
+  state: smallint("state").notNull().default(0),
+  lastReview: timestamp("last_review", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),
@@ -379,3 +422,6 @@ export type Deck = typeof decks.$inferSelect;
 export type Scenario = typeof scenarios.$inferSelect;
 export type ExamItem = typeof examItems.$inferSelect;
 export type Profile = typeof profiles.$inferSelect;
+export type Attempt = typeof attempts.$inferSelect;
+export type NotePad = typeof notePads.$inferSelect;
+export type SymbolRow = typeof symbols.$inferSelect;

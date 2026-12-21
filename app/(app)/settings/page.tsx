@@ -1,4 +1,6 @@
+import { ChevronRight, Layers, NotebookTabs, Shapes, Shield } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { cookies } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
 import { setLanguage, setTheme, updateName } from "@/app/actions/settings";
@@ -36,6 +38,7 @@ function Choice({ name, value, current, label }: { name: string; value: string; 
 export default async function SettingsPage() {
   const user = await requireUser();
   const t = await getTranslations("settings");
+  const tn = await getTranslations("nav");
   const locale = await getLocale();
   const themeCookie = (await cookies()).get(THEME_COOKIE)?.value;
   const theme = isThemePref(themeCookie) ? themeCookie : "system";
@@ -43,6 +46,22 @@ export default async function SettingsPage() {
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-3xl font-black">{t("title")}</h1>
+
+      {/* Shortcuts to pages that are not in the phone tab bar. */}
+      <nav aria-label={t("more")} className="tile flex flex-col divide-y-2 divide-border">
+        {[
+          { href: "/decks", icon: Layers, label: tn("decks") },
+          { href: "/notes/notebook", icon: NotebookTabs, label: tn("notebook") },
+          { href: "/notes/symbols", icon: Shapes, label: tn("symbols") },
+          ...(user.profile.role === "admin" ? [{ href: "/admin", icon: Shield, label: tn("admin") }] : []),
+        ].map(({ href, icon: Icon, label }) => (
+          <Link key={href} href={href} className="flex items-center gap-3 p-4 font-black outline-none hover:bg-muted focus-visible:ring-4 focus-visible:ring-ring/40">
+            <Icon className="size-5 text-secondary" aria-hidden />
+            <span className="flex-1">{label}</span>
+            <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
+          </Link>
+        ))}
+      </nav>
 
       <section className="tile flex flex-col gap-3 p-5">
         <h2 className="text-lg font-black">{t("language")}</h2>

@@ -15,6 +15,20 @@
       "when": 1797877963061,
       "tag": "20261221183243_rls_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797892336770,
+      "tag": "20261221223216_phase2_drills_notes",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797892360531,
+      "tag": "20261221223240_storage_buckets",
+      "breakpoints": true
     }
   ]
 }
