@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "interpuente",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Self-reference used by OpenNext (https://opennext.js.org/cloudflare/caching).
+    { "binding": "WORKER_SELF_REFERENCE", "service": "interpuente" }
+  ],
+  "observability": { "enabled": true },
+  // Non-secret configuration. Secrets (SUPABASE_SECRET_KEY, DATABASE_URL,
+  // ANTHROPIC_API_KEY, provider keys) are set with `wrangler secret put`.
+  "vars": {
+    "LLM_PROVIDER": "claude",
+    "STT_PROVIDER": "mock",
+    "TTS_PROVIDER": "mock"
+    // TODO(marvin): NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+    // and AI_MONTHLY_CAP_USD — also set them in the build environment, since
+    // NEXT_PUBLIC_* values are inlined at build time.
+  }
+}
