@@ -17,10 +17,9 @@
   // Query caching is off on purpose: results depend on who is signed in.
   "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "5d0bc20f0ca34a389f8180781ecebef8" }],
 
-  // Practice recordings and note photos. Without this binding the app still works
-  // but keeps no files.
-  // TODO(marvin): turn on R2 in the Cloudflare dashboard, then create the bucket and uncomment:
-  // "r2_buckets": [{ "binding": "FILES", "bucket_name": "interpuente-files" }],
+  // Practice recordings and note photos (R2 is not turned on in this account).
+  // Free plan: 1 GB in total and 1,000 saves a day; past that, drills work but files aren't kept.
+  "kv_namespaces": [{ "binding": "FILES", "id": "eb6a7e283a59484a9de4a1158940cac5" }],
 
   // Non-secret configuration. Secrets (SUPABASE_SECRET_KEY,
   // ANTHROPIC_API_KEY, provider keys) are set with `wrangler secret put`.
@@ -28,6 +27,9 @@
   "vars": {
     "NEXT_PUBLIC_SUPABASE_URL": "https://ubvvphvicanlyfvbrnuw.supabase.co",
     "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_orcRQQMMackWQAc0zNuxOg_TCjv20y6",
+    // TODO(marvin): remove once the Site URL and email templates are set in Supabase.
+    // Until then emailed links don't lead back to the app, so the login page doesn't offer them.
+    "EMAIL_LINKS": "off",
     // TODO(marvin): switch to "claude" once ANTHROPIC_API_KEY and AI_MONTHLY_CAP_USD are set.
     "LLM_PROVIDER": "mock",
     "STT_PROVIDER": "mock",

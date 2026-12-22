@@ -12,6 +12,7 @@ import { requireUser } from "@/lib/auth";
 import { learnerStats } from "@/lib/learner-stats";
 import { isThemePref, THEME_COOKIE } from "@/lib/theme";
 import { cn } from "@/lib/utils";
+import { PasswordForm } from "./password-form";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("settings");
@@ -99,6 +100,7 @@ export default async function SettingsPage() {
             </Button>
           </div>
         </form>
+        <PasswordForm email={user.email ?? ""} />
         <SignOutButton label={t("signOut")} />
       </section>
 

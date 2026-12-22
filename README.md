@@ -47,9 +47,10 @@ npm run deploy
 Live at https://interpuente.marvinmcv.workers.dev. `GET /api/health` says whether it can reach its database and whether file storage is set up.
 
 - **Build from a checkout without `.env.local`**, with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` set to the values in `wrangler.jsonc`. They are fixed at build time, so a local value would end up in the live app.
-- **Database:** hosted Supabase, reached through the Hyperdrive config `interpuente-db` (query caching off) as the limited `interpuente_app` role. The hosted schema was created in one step, as the migration `interpuente_schema`, so mark the files in `supabase/migrations` as applied (`supabase migration repair`) before using `npm run db:push`.
-- **Files:** recordings and note photos go to the R2 bucket bound as `FILES` and are only served by `/api/files`, from the signed-in user's own folder. Without the binding, drills work but nothing is kept. Local dev and tests use local Supabase Storage.
-- **Supabase dashboard:** set the Site URL to the live address, copy `supabase/templates/*.html` into the email templates, and turn off sign-ups.
+- **Database:** hosted Supabase, reached through the Hyperdrive config `interpuente-db` (query caching off, 14 connections; Supabase allows 15) as the limited `interpuente_app` role. The hosted schema was created in one step, as the migration `interpuente_schema`, so mark the files in `supabase/migrations` as applied (`supabase migration repair`) before using `npm run db:push`.
+- **Files:** recordings and note photos go to the Workers KV namespace bound as `FILES` and are only served by `/api/files`, from the signed-in user's own folder. The free plan holds 1 GB and 1,000 saves a day; past that, drills work but files aren't kept. Local dev and tests use local Supabase Storage.
+- **Signing in:** people set a password in Settings and use it with their email. Emailed sign-in links are hidden (`EMAIL_LINKS=off` in `wrangler.jsonc`) until the Supabase dashboard has the live address as Site URL and `supabase/templates/*.html` as email templates. Invitations need the same.
+- **Sign-ups:** a database trigger (`invite_only` migration) refuses any account that wasn't invited or created by an admin, whatever the Auth settings say.
 - **Secrets:** `SUPABASE_SECRET_KEY` (needed for invitations), plus `ANTHROPIC_API_KEY` when real AI is turned on.
 
 Open choices are marked `TODO(marvin)` in `.env.example` and `wrangler.jsonc`.

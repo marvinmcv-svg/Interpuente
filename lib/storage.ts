@@ -1,15 +1,16 @@
 import "server-only";
-import { filesBucket } from "@/lib/storage-r2";
+import { fileStore } from "@/lib/storage-files";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export type Bucket = "recordings" | "notes";
 
 /**
  * Saves a file in the signed-in user's own folder and returns its path.
- * On Cloudflare files go to R2 and are only served by /api/files, which reads
+ * On Cloudflare files go to the FILES KV namespace and are only served by /api/files, which reads
  * from the signed-in user's folder. Elsewhere (local dev, tests) they go to
  * Supabase Storage with the user's session, so its row-level security applies.
- * Returns null when no bucket is set up: the drill still works, nothing is kept.
+ * Returns null when files can't be kept (nothing bound, or the daily write limit
+ * is used up): the drill still works.
  */
 export async function uploadOwnFile(
   bucket: Bucket,
@@ -19,14 +20,19 @@ export async function uploadOwnFile(
   contentType: string,
 ): Promise<string | null> {
   const path = `${userId}/${name}`;
-  const files = filesBucket();
+  const files = fileStore();
   if (files === null) {
-    console.warn("file not kept: no FILES bucket is bound");
+    console.warn("file not kept: no FILES namespace is bound");
     return null;
   }
   if (files !== "not-cloudflare") {
-    await files.put(`${bucket}/${path}`, data, { httpMetadata: { contentType } });
-    return path;
+    try {
+      await files.put(`${bucket}/${path}`, data, contentType);
+      return path;
+    } catch (err) {
+      console.error("file not kept:", String(err));
+      return null;
+    }
   }
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.storage.from(bucket).upload(path, data, { contentType, upsert: false });
@@ -36,7 +42,7 @@ export async function uploadOwnFile(
 
 /** Link for playing back or viewing one of the signed-in user's own files. */
 export async function ownFileUrl(bucket: Bucket, path: string, seconds = 3600): Promise<string | null> {
-  if (filesBucket() !== "not-cloudflare") return `/api/files/${bucket}/${path.split("/").at(-1)}`;
+  if (fileStore() !== "not-cloudflare") return `/api/files/${bucket}/${path.split("/").at(-1)}`;
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path, seconds);
   if (error) return null;

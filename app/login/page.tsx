@@ -5,6 +5,7 @@ import { BrandMark } from "@/components/brand";
 import { LanguageSwitch } from "@/components/language-switch";
 import type { Locale } from "@/i18n/config";
 import { getSessionUser } from "@/lib/auth";
+import { safeNext } from "@/lib/safe-next";
 import { LoginForm } from "./login-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,7 +22,6 @@ export default async function LoginPage({
   const { next, error } = await searchParams;
   const t = await getTranslations();
   const locale = (await getLocale()) as Locale;
-  const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-5 py-10">
       <div className="flex flex-col items-center gap-3 text-center">
@@ -33,7 +33,7 @@ export default async function LoginPage({
         <p className="text-muted-foreground">{t("login.subtitle")}</p>
       </div>
       <LanguageSwitch current={locale} />
-      <LoginForm next={safeNext} linkError={error === "link"} />
+      <LoginForm next={safeNext(next)} linkError={error === "link"} emailLinks={process.env.EMAIL_LINKS !== "off"} />
     </main>
   );
 }

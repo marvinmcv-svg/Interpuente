@@ -4,15 +4,10 @@ import { NextResponse, type NextRequest } from "next/server";
 import { withUser } from "@/db";
 import { profiles } from "@/db/schema";
 import { LOCALE_COOKIE } from "@/i18n/config";
+import { safeNext } from "@/lib/safe-next";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const OTP_TYPES: EmailOtpType[] = ["email", "magiclink", "invite", "signup", "recovery", "email_change"];
-
-function safeNext(value: string | null): string {
-  // Only same-site relative paths; never protocol-relative or absolute URLs.
-  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/";
-  return value;
-}
 
 /** Magic-link landing: verifies the token hash, sets the session cookie. */
 export async function GET(request: NextRequest) {

@@ -11,6 +11,19 @@ const nextConfig: NextConfig = {
     // Note pads (strokes with per-point timestamps) are saved through server actions.
     serverActions: { bodySizeLimit: "8mb" },
   },
+  // Script files are named after their route, e.g. "app/(app)/page". Cloudflare's asset
+  // server redirects paths with parentheses or brackets in a loop, so leave those out.
+  webpack(config, { isServer, dev }) {
+    if (!isServer && !dev) {
+      for (const key of ["filename", "chunkFilename"] as const) {
+        const template = config.output[key];
+        if (typeof template !== "string") throw new Error(`next.config: output.${key} is no longer a string`);
+        config.output[key] = ({ chunk }: { chunk?: { name?: string } }) =>
+          chunk?.name ? template.replace("[name]", chunk.name.replace(/[()[\]]/g, "_")) : template;
+      }
+    }
+    return config;
+  },
   async headers() {
     return [
       {
