@@ -49,7 +49,7 @@ export function CatchTheDose({ items }: { items: Item[] }) {
   const check = () => {
     setError(false);
     start(async () => {
-      const res = await checkDose({ itemId: item.id, answers });
+      const res = await checkDose({ itemId: item.id, answers }).catch(() => ({ ok: false as const }));
       if (!res.ok) {
         setError(true);
         return;

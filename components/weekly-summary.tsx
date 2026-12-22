@@ -24,7 +24,7 @@ export async function WeeklySummaryCard({ summary }: { summary: WeeklySummary })
         </div>
         <div className="rounded-2xl bg-muted p-3">
           <dt className="text-xs font-black uppercase text-muted-foreground">{t("xp")}</dt>
-          <dd className="text-2xl font-black text-xp-shadow dark:text-xp">{summary.xp}</dd>
+          <dd className="text-2xl font-black text-xp-text">{summary.xp}</dd>
         </div>
         <div className="rounded-2xl bg-muted p-3">
           <dt className="text-xs font-black uppercase text-muted-foreground">{t("average")}</dt>

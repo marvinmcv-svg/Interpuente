@@ -1,11 +1,12 @@
 "use client";
 
-import { PartyPopper, Sparkles, Timer } from "lucide-react";
+import { Dumbbell, PartyPopper, Sparkles, Timer } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { finishSpeedMatch } from "@/app/actions/drills";
 import { DrillFrame } from "@/components/drills/drill-frame";
+import { EmptyState } from "@/components/empty-state";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -35,6 +36,7 @@ export function SpeedMatch({ pairs, seconds }: { pairs: Pair[]; seconds: number 
   const [remaining, setRemaining] = useState(seconds);
   const [result, setResult] = useState<{ score: number; xp: number } | null>(null);
   const [finished, setFinished] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const startedAt = useRef(0);
 
   const current = rounds[round] ?? [];
@@ -50,12 +52,14 @@ export function SpeedMatch({ pairs, seconds }: { pairs: Pair[]; seconds: number 
     if (finished) return;
     setFinished(true);
     const unmatched = pairs.length - matchedCount;
+    setSaveFailed(false);
     const res = await finishSpeedMatch({
       pairs: Math.max(1, matchedCount),
       mistakes: mistakeCount + unmatched,
       seconds: (performance.now() - startedAt.current) / 1000,
-    });
-    setResult(res.ok ? { score: res.score, xp: res.xp } : { score: 0, xp: 0 });
+    }).catch(() => ({ ok: false as const }));
+    if (res.ok) setResult({ score: res.score, xp: res.xp });
+    else setSaveFailed(true);
   };
 
   // Countdown.
@@ -104,7 +108,7 @@ export function SpeedMatch({ pairs, seconds }: { pairs: Pair[]; seconds: number 
   if (pairs.length < 2) {
     return (
       <DrillFrame title={tn("speed-match")} mic={false}>
-        <p className="py-16 text-center font-bold text-muted-foreground">{t("noContent")}</p>
+        <EmptyState icon={Dumbbell} title={t("noContent")} body={t("noContentBody")} className="my-10" />
       </DrillFrame>
     );
   }
@@ -113,7 +117,7 @@ export function SpeedMatch({ pairs, seconds }: { pairs: Pair[]; seconds: number 
     return (
       <DrillFrame title={tn("speed-match")} mic={false}>
         <div className="flex flex-1 flex-col items-center justify-center gap-6 py-10 text-center">
-          <Timer className="size-20 text-xp-shadow" aria-hidden />
+          <Timer className="size-20 text-xp-text" aria-hidden />
           <h1 className="text-3xl font-black">{tn("speed-match")}</h1>
           <p className="max-w-md font-semibold text-muted-foreground">{t("speedMatch.intro", { pairs: pairs.length, seconds })}</p>
           <Button
@@ -139,6 +143,11 @@ export function SpeedMatch({ pairs, seconds }: { pairs: Pair[]; seconds: number 
           <PartyPopper className="size-20 text-xp" aria-hidden />
           <h2 className="text-3xl font-black text-primary">{remaining <= 0 ? t("speedMatch.timeUp") : t("doneTitle")}</h2>
           <p className="text-lg font-bold">{t("speedMatch.summary", { matched: matched.size, total: pairs.length, mistakes })}</p>
+          {saveFailed && (
+            <p role="alert" className="font-bold text-destructive">
+              {t("errors.notSaved")}
+            </p>
+          )}
           {result && (
             <>
               <p className="font-bold" data-testid="game-score">

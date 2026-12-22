@@ -1,6 +1,7 @@
 import { X } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { FeedbackButton } from "@/components/feedback-button";
 import { PracticeBanner } from "@/components/practice-banner";
 
 /** Lesson-style frame for drills: close button, progress bar, practice banner on mic screens. */
@@ -49,6 +50,7 @@ export function DrillFrame({
           ) : (
             <h1 className="flex-1 truncate text-lg font-black">{title}</h1>
           )}
+          <FeedbackButton />
         </div>
         {children}
       </main>

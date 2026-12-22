@@ -7,7 +7,7 @@ import { setTimeZone } from "@/app/actions/notes";
 export function TimeZoneSync({ current }: { current: string }) {
   useEffect(() => {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    if (tz && tz !== current) void setTimeZone(tz);
+    if (tz && tz !== current) setTimeZone(tz).catch(() => {}); // tried again on the next page
   }, [current]);
   return null;
 }

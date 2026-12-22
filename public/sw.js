@@ -4,7 +4,7 @@
  * - Everything else goes to the network; navigations fall back to /offline.
  * Caches are cleared on sign-out (message {type: "clear"}).
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `ip-pages-${VERSION}`;
 const DATA = `ip-data-${VERSION}`;
 const STATIC = `ip-static-${VERSION}`;

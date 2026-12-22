@@ -16,6 +16,8 @@
   --color-destructive-shadow: var(--destructive-shadow);
   --color-destructive-soft: var(--destructive-soft);
   --color-streak: var(--streak);
+  --color-streak-text: var(--streak-text);
+  --color-xp-text: var(--xp-text);
   --color-xp: var(--xp);
   --color-xp-shadow: var(--xp-shadow);
   --color-level-locked: var(--level-locked);
@@ -60,7 +62,8 @@
 }
 
 :root {
-  /* InterPuente palette — playful, high-contrast learning-app style.
+  /* InterPuente palette — playful, learning-app style. Every text colour meets WCAG AA (4.5:1) on its background;
+     keep that when the brand colors arrive.
      TODO(marvin): logo and brand colors (open decision). */
   --background: #ffffff;
   --foreground: #3c3c3c;
@@ -68,22 +71,24 @@
   --card-foreground: #3c3c3c;
   --popover: #ffffff;
   --popover-foreground: #3c3c3c;
-  --primary: #3fae2a;           /* path green */
-  --primary-shadow: #2f8a1f;
+  --primary: #27771a;           /* path green */
+  --primary-shadow: #1b5812;
   --primary-foreground: #ffffff;
   --primary-soft: #dff5d6;
-  --secondary: #1899d6;         /* sky blue */
-  --secondary-shadow: #1277a8;
+  --secondary: #0f6f9e;         /* sky blue */
+  --secondary-shadow: #0a5478;
   --secondary-foreground: #ffffff;
   --secondary-soft: #ddf4ff;
   --muted: #f4f4f4;
-  --muted-foreground: #6f6f6f;
+  --muted-foreground: #636363;
   --accent: #ddf4ff;
-  --accent-foreground: #1277a8;
-  --destructive: #e5484d;
-  --destructive-shadow: #b93035;
+  --accent-foreground: #0a5478;
+  --destructive: #c4282e;
+  --destructive-shadow: #931d22;
   --destructive-soft: #ffe1e1;
   --streak: #ff9600;
+  --streak-text: #9a5700;      /* readable versions for text and thin icons */
+  --xp-text: #806000;
   --xp: #ffc800;
   --xp-shadow: #e0a800;
   --level-locked: #e5e5e5;
@@ -91,21 +96,21 @@
   --border: #e5e5e5;
   --border-strong: #d4d4d4;
   --input: #e5e5e5;
-  --ring: #1899d6;
-  --chart-1: #3fae2a;
-  --chart-2: #1899d6;
+  --ring: #0f6f9e;
+  --chart-1: #27771a;
+  --chart-2: #0f6f9e;
   --chart-3: #ff9600;
   --chart-4: #ce82ff;
-  --chart-5: #e5484d;
+  --chart-5: #c4282e;
   --radius: 1rem;
   --sidebar: #ffffff;
   --sidebar-foreground: #3c3c3c;
-  --sidebar-primary: #3fae2a;
+  --sidebar-primary: #27771a;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #ddf4ff;
-  --sidebar-accent-foreground: #1277a8;
+  --sidebar-accent-foreground: #0a5478;
   --sidebar-border: #e5e5e5;
-  --sidebar-ring: #1899d6;
+  --sidebar-ring: #0f6f9e;
 }
 
 .dark {
@@ -130,6 +135,8 @@
   --destructive: #ff6b6f;
   --destructive-shadow: #c94045;
   --destructive-soft: #3a1e22;
+  --streak-text: #ff9600;
+  --xp-text: #ffc800;
   --level-locked: #2c3b42;
   --level-locked-shadow: #1f2b30;
   --border: #2c3b42;

@@ -50,7 +50,16 @@ export async function resetLearner(email: string) {
   await db`delete from public.live_sessions where user_id = ${id}`;
   await db`delete from public.exam_attempts where user_id = ${id}`;
   await db`delete from public.exam_checklist where user_id = ${id}`;
+  await db`delete from public.feedback where user_id = ${id}`;
+  await db`delete from public.ai_usage where user_id = ${id}`;
   await db`update public.profiles set current_level = 1 where id = ${id}`;
+  await db.end();
+}
+
+/** Removes an account completely (for invitation tests). */
+export async function deleteAccount(email: string) {
+  const db = sql();
+  await db`delete from auth.users where email = ${email}`;
   await db.end();
 }
 

@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 import { Textarea } from "@/components/ui/textarea";
 
 const selectClass = "h-12 rounded-2xl border-2 border-input bg-muted px-3 font-bold";
@@ -127,8 +128,26 @@ export function InviteForm() {
       </div>
       <p role="status" className="text-sm font-bold">
         {state.status === "sent" && <span className="text-primary">{t("invited", { email: state.email })}</span>}
-        {state.status === "error" && <span className="text-destructive">{t("inviteError", { message: state.message })}</span>}
+        {state.status === "error" && <span className="text-destructive">{t(`inviteErrors.${state.code}`)}</span>}
       </p>
+    </form>
+  );
+}
+
+/** Re-sends an invitation that hasn't been accepted (the previous link stops working). */
+export function ResendInvite({ email }: { email: string }) {
+  const t = useTranslations("admin");
+  const [state, action, pending] = useActionState<InviteState, FormData>(inviteUser, { status: "idle" });
+  return (
+    <form action={action} className="flex items-center gap-2">
+      <input type="hidden" name="email" value={email} />
+      <span role="status" className={cn("text-xs font-bold", state.status === "error" ? "text-destructive" : "text-primary")}>
+        {state.status === "sent" && t("resent")}
+        {state.status === "error" && t(`inviteErrors.${state.code}`)}
+      </span>
+      <Button type="submit" size="sm" variant="secondary" disabled={pending} aria-label={t("resendLabel", { email })}>
+        {t("resend")}
+      </Button>
     </form>
   );
 }

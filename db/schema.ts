@@ -8,6 +8,7 @@
 import { sql } from "drizzle-orm";
 import {
   boolean,
+  check,
   index,
   integer,
   jsonb,
@@ -51,6 +52,7 @@ export const examDomain = pgEnum("exam_domain", [
   "roles_culture_legislation",
 ]);
 export const examType = pgEnum("exam_type", ["written", "oral"]);
+export const feedbackKind = pgEnum("feedback_kind", ["bug", "idea", "content", "other"]);
 
 // ---------- JSON shapes ----------
 
@@ -204,6 +206,7 @@ export const decks = pgTable(
       .defaultNow(),
   },
   (t) => [
+    index("decks_owner_idx").on(t.ownerId),
     uniqueIndex("decks_one_personal_per_user")
       .on(t.ownerId)
       .where(sql`${t.isPersonal}`),
@@ -223,7 +226,7 @@ export const deckTerms = pgTable(
       .notNull()
       .defaultNow(),
   },
-  (t) => [primaryKey({ columns: [t.deckId, t.termId] })],
+  (t) => [primaryKey({ columns: [t.deckId, t.termId] }), index("deck_terms_term_idx").on(t.termId)],
 ).enableRLS();
 
 export const cardStates = pgTable(
@@ -344,7 +347,9 @@ export const notePads = pgTable(
   (t) => [index("note_pads_user_idx").on(t.userId, t.createdAt)],
 ).enableRLS();
 
-export const symbols = pgTable("symbols", {
+export const symbols = pgTable(
+  "symbols",
+  {
   id: uuid("id").primaryKey().defaultRandom(),
   userId: uuid("user_id")
     .notNull()
@@ -367,7 +372,9 @@ export const symbols = pgTable("symbols", {
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),
-}).enableRLS();
+  },
+  (t) => [index("symbols_user_due_idx").on(t.userId, t.due)],
+).enableRLS();
 
 export const examItems = pgTable("exam_items", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -420,7 +427,9 @@ export const examChecklist = pgTable(
   (t) => [primaryKey({ columns: [t.userId, t.item] })],
 ).enableRLS();
 
-export const liveSessions = pgTable("live_sessions", {
+export const liveSessions = pgTable(
+  "live_sessions",
+  {
   id: uuid("id").primaryKey().defaultRandom(),
   userId: uuid("user_id")
     .notNull()
@@ -430,7 +439,9 @@ export const liveSessions = pgTable("live_sessions", {
     .defaultNow(),
   lines: jsonb("lines").$type<LiveLine[]>().notNull().default([]),
   savedTermIds: jsonb("saved_term_ids").$type<string[]>().notNull().default([]),
-}).enableRLS();
+  },
+  (t) => [index("live_sessions_user_idx").on(t.userId, t.startedAt)],
+).enableRLS();
 
 export const levelProgress = pgTable(
   "level_progress",
@@ -462,7 +473,34 @@ export const aiUsage = pgTable(
       .notNull()
       .defaultNow(),
   },
-  (t) => [index("ai_usage_user_idx").on(t.userId, t.createdAt)],
+  (t) => [
+    index("ai_usage_user_idx").on(t.userId, t.createdAt),
+    check("ai_usage_cost_nonnegative", sql`${t.costUsd} >= 0`),
+  ],
+).enableRLS();
+
+/** In-app feedback from colleagues during the beta. */
+export const feedback = pgTable(
+  "feedback",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    kind: feedbackKind("kind").notNull().default("other"),
+    message: text("message").notNull(),
+    /** Path of the screen the feedback was sent from. */
+    page: text("page"),
+    userAgent: text("user_agent"),
+    resolved: boolean("resolved").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    index("feedback_created_idx").on(t.createdAt),
+    check("feedback_message_length", sql`char_length(${t.message}) between 1 and 4000`),
+  ],
 ).enableRLS();
 
 export type Term = typeof terms.$inferSelect;
@@ -475,3 +513,4 @@ export type Attempt = typeof attempts.$inferSelect;
 export type NotePad = typeof notePads.$inferSelect;
 export type SymbolRow = typeof symbols.$inferSelect;
 export type ExamAttempt = typeof examAttempts.$inferSelect;
+export type Feedback = typeof feedback.$inferSelect;

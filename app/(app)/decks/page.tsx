@@ -3,6 +3,7 @@ import { Layers, Plus } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { createDeck } from "@/app/actions/decks";
+import { EmptyState } from "@/components/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,9 +33,15 @@ async function DeckRow({ deck }: { deck: DeckWithCount }) {
           </span>
         </span>
       </Link>
-      <Link href={`/review?deck=${deck.id}`} className={buttonVariants({ variant: "secondary", size: "sm" })}>
-        {t("study")}
-      </Link>
+      {deck.termCount > 0 && (
+        <Link
+          href={`/review?deck=${deck.id}`}
+          aria-label={t("studyLabel", { deck: name })}
+          className={buttonVariants({ variant: "secondary", size: "sm" })}
+        >
+          {t("study")}
+        </Link>
+      )}
     </li>
   );
 }
@@ -68,6 +75,7 @@ export default async function DecksPage() {
       </section>
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-black">{t("shared")}</h2>
+        {shared.length === 0 && <EmptyState icon={Layers} title={t("sharedEmpty")} />}
         <ul className="flex flex-col gap-3">
           {shared.map((d) => (
             <DeckRow key={d.id} deck={d} />

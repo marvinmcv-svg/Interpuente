@@ -17,7 +17,7 @@ export function FalseFriendsDrill({ items, locale }: { items: Item[]; locale: "e
         id: item.id,
         prompt: (
           <div className="flex flex-col gap-3">
-            <p className="text-sm font-black uppercase tracking-wide text-streak">{t("falseFriends.prompt")}</p>
+            <p className="text-sm font-black uppercase tracking-wide text-streak-text">{t("falseFriends.prompt")}</p>
             <p className="text-2xl font-black leading-snug" lang={item.language}>
               {markSpans(item.sentence, [{ text: item.cognate, kind: "cognate" }]).map((p, i) =>
                 p.kind ? (

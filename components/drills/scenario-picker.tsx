@@ -1,6 +1,7 @@
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Dumbbell } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { EmptyState } from "@/components/empty-state";
 import type { ScenarioSummary } from "@/lib/drills/scenarios";
 import { DrillFrame } from "./drill-frame";
 
@@ -23,7 +24,7 @@ export async function ScenarioPicker({
         <h1 className="text-2xl font-black">{title}</h1>
         <p className="font-semibold text-muted-foreground">{intro}</p>
         {scenarios.length === 0 ? (
-          <p className="py-10 text-center font-bold text-muted-foreground">{t("noContent")}</p>
+          <EmptyState icon={Dumbbell} title={t("noContent")} body={t("noContentBody")} />
         ) : (
           <ul className="flex flex-col gap-3">
             {scenarios.map((s) => (

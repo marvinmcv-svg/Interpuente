@@ -18,7 +18,7 @@ const buttonVariants = cva(
         outline:
           "border-2 border-border bg-card text-foreground [--press-shadow:var(--border)] hover:bg-muted",
         destructive:
-          "bg-destructive text-white [--press-shadow:var(--destructive-shadow)]",
+          "bg-destructive text-white dark:text-[#2b0709] [--press-shadow:var(--destructive-shadow)]",
         gold: "bg-xp text-[#4b3800] [--press-shadow:var(--xp-shadow)]",
         ghost:
           "shadow-none! text-secondary hover:bg-secondary-soft active:translate-y-0!",

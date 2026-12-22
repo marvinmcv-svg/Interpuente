@@ -318,7 +318,7 @@ export function NotePad({
       points: s.points.map((p) => ({ x: round((p.x - x0) * k + ox), y: round((p.y - y0) * k + oy), p: p.p, t: 0 })),
     }));
     setSymbolStatus("saving");
-    const res = await createSymbol({ meaning: symbolMeaning.trim(), strokes: normalized });
+    const res = await createSymbol({ meaning: symbolMeaning.trim(), strokes: normalized }).catch(() => ({ ok: false as const }));
     setSymbolStatus(res.ok ? "saved" : "error");
     if (res.ok) {
       setSelection(null);

@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { z } from "zod";
+import { hasPendingInvite, sendInvite } from "@/lib/invites";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export type MagicLinkState =
@@ -35,6 +36,11 @@ export async function sendMagicLink(
       emailRedirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(next)}`,
     },
   });
-  if (error) console.warn("magic link not sent:", error.status, error.code);
+  if (error) {
+    // Someone whose invitation is still pending (or expired) can't get a magic
+    // link yet, so send them a fresh invitation instead of nothing.
+    if (error.code === "signup_disabled" && (await hasPendingInvite(email))) await sendInvite(email, origin);
+    else console.warn("magic link not sent:", error.status, error.code);
+  }
   return { status: "sent", email };
 }

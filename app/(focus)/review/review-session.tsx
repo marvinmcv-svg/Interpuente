@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { submitReview } from "@/app/actions/review";
 import { PlayButton } from "@/components/drills/play-button";
+import { FeedbackButton } from "@/components/feedback-button";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { StudyCard } from "@/lib/flashcards";
@@ -116,7 +117,7 @@ export function ReviewSession({ cards: initial }: { cards: StudyCard[] }) {
   const rate = (value: number) => {
     setError(false);
     start(async () => {
-      const res = await submitReview({ termId: card.termId, direction: card.direction, rating: value });
+      const res = await submitReview({ termId: card.termId, direction: card.direction, rating: value }).catch(() => ({ ok: false as const }));
       if (!res.ok) {
         setError(true);
         return;
@@ -151,6 +152,7 @@ export function ReviewSession({ cards: initial }: { cards: StudyCard[] }) {
             style={{ width: `${Math.max(4, (index / total) * 100)}%` }}
           />
         </div>
+        <FeedbackButton />
       </div>
 
       <section className="flex flex-1 flex-col items-center justify-center gap-6 py-8 text-center" aria-live="polite">
@@ -210,7 +212,7 @@ export function ReviewSession({ cards: initial }: { cards: StudyCard[] }) {
                   className="h-auto flex-col gap-0 py-2"
                 >
                   <span>{t(r.key)}</span>
-                  <span className="text-[0.7rem] font-bold normal-case opacity-80">{fmt(card.intervals[i]!)}</span>
+                  <span className="text-[0.7rem] font-bold normal-case">{fmt(card.intervals[i]!)}</span>
                 </Button>
               ))}
             </div>

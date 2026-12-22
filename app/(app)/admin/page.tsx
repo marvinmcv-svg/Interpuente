@@ -1,24 +1,28 @@
-import { and, desc, eq, gte, sum } from "drizzle-orm";
+import { and, asc, desc, eq, gte, sum } from "drizzle-orm";
+import { ClipboardCheck, Gauge, MessageSquarePlus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
-import { setContentStatus, setUserRole } from "@/app/actions/admin";
+import { getFormatter, getTranslations } from "next-intl/server";
+import { cancelInvite, setContentStatus, setUserRole } from "@/app/actions/admin";
+import { setFeedbackResolved } from "@/app/actions/feedback";
+import { EmptyState } from "@/components/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { withUser } from "@/db";
-import { aiUsage, examItems, profiles, scenarios, terms } from "@/db/schema";
+import { aiUsage, examItems, feedback, profiles, scenarios, terms } from "@/db/schema";
 import { monthlyCapUsd, startOfMonthUtc } from "@/lib/ai/usage";
 import { requireAdmin } from "@/lib/auth";
+import { isPendingInvite } from "@/lib/invites";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { cn } from "@/lib/utils";
-import { GenerateForm, ImportForm, InviteForm } from "./forms";
+import { GenerateForm, ImportForm, InviteForm, ResendInvite } from "./forms";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("admin");
   return { title: t("title") };
 }
 
-const TABS = ["review", "import", "generate", "users", "spend"] as const;
+const TABS = ["review", "import", "generate", "users", "feedback", "spend"] as const;
 type Tab = (typeof TABS)[number];
 
 async function ReviewButtons({ kind, id }: { kind: string; id: string }) {
@@ -50,7 +54,7 @@ async function ReviewTab({ adminId }: { adminId: string }) {
   return (
     <section className="flex flex-col gap-4">
       <h2 className="text-xl font-black">{t("reviewTitle")}</h2>
-      {empty && <p className="tile p-6 text-center font-bold text-muted-foreground">{t("reviewEmpty")}</p>}
+      {empty && <EmptyState icon={ClipboardCheck} title={t("reviewEmpty")} />}
       {data.terms.length > 0 && (
         <ul className="flex flex-col gap-3" aria-label={t("kind.terms")}>
           {data.terms.map((x) => {
@@ -120,35 +124,118 @@ async function ReviewTab({ adminId }: { adminId: string }) {
 
 async function UsersTab({ adminId }: { adminId: string }) {
   const t = await getTranslations("admin");
+  const format = await getFormatter();
   const rows = await withUser(adminId, (tx) => tx.select().from(profiles).orderBy(profiles.createdAt));
-  const { data } = await createSupabaseAdminClient().auth.admin.listUsers({ perPage: 200 });
-  const emails = new Map((data?.users ?? []).map((u) => [u.id, u.email ?? ""]));
+  const { data, error } = await createSupabaseAdminClient().auth.admin.listUsers({ perPage: 1000 });
+  const accounts = new Map((data?.users ?? []).map((u) => [u.id, u]));
+  const pending = (data?.users ?? []).filter(isPendingInvite);
+  const members = rows.filter((p) => !pending.some((u) => u.id === p.id));
+  const date = (d: string) => format.dateTime(new Date(d), { dateStyle: "medium" });
   return (
     <section className="flex flex-col gap-5">
       <div className="tile flex flex-col gap-3 p-5">
         <h2 className="text-xl font-black">{t("inviteTitle")}</h2>
+        <p className="text-sm font-semibold text-muted-foreground">{t("inviteHelp")}</p>
         <InviteForm />
       </div>
+      {error && (
+        <p role="alert" className="tile p-4 font-bold text-destructive">
+          {t("accountsError")}
+        </p>
+      )}
+      {pending.length > 0 && (
+        <>
+          <h2 className="text-xl font-black">{t("pendingTitle", { count: pending.length })}</h2>
+          <ul className="flex flex-col gap-2">
+            {pending.map((u) => (
+              <li key={u.id} className="tile flex flex-wrap items-center justify-between gap-3 p-3" data-testid="pending-invite">
+                <div className="min-w-0">
+                  <p className="truncate font-black">{u.email}</p>
+                  <p className="text-sm text-muted-foreground">{u.invited_at && t("invitedOn", { date: date(u.invited_at) })}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <ResendInvite email={u.email ?? ""} />
+                  <form action={cancelInvite}>
+                    <input type="hidden" name="id" value={u.id} />
+                    <Button type="submit" size="sm" variant="outline" aria-label={t("cancelInviteLabel", { email: u.email ?? "" })}>
+                      {t("cancelInvite")}
+                    </Button>
+                  </form>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <h2 className="text-xl font-black">{t("usersTitle")}</h2>
       <ul className="flex flex-col gap-2">
-        {rows.map((p) => (
-          <li key={p.id} className="tile flex flex-wrap items-center justify-between gap-3 p-3">
-            <div className="min-w-0">
-              <p className="truncate font-black">{p.name}</p>
-              <p className="truncate text-sm text-muted-foreground">{emails.get(p.id)}</p>
+        {members.map((p) => {
+          const account = accounts.get(p.id);
+          return (
+            <li key={p.id} className="tile flex flex-wrap items-center justify-between gap-3 p-3">
+              <div className="min-w-0">
+                <p className="truncate font-black">{p.name}</p>
+                <p className="truncate text-sm text-muted-foreground">{account?.email}</p>
+                <p className="text-sm text-muted-foreground">
+                  {account?.last_sign_in_at ? t("lastSignIn", { date: date(account.last_sign_in_at) }) : t("neverSignedIn")}
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Badge variant={p.role === "admin" ? "default" : "outline"}>{p.role}</Badge>
+                {p.id !== adminId && (
+                  <form action={setUserRole}>
+                    <input type="hidden" name="id" value={p.id} />
+                    <input type="hidden" name="role" value={p.role === "admin" ? "learner" : "admin"} />
+                    <Button type="submit" size="sm" variant="outline">
+                      {p.role === "admin" ? t("makeLearner") : t("makeAdmin")}
+                    </Button>
+                  </form>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+async function FeedbackTab({ adminId }: { adminId: string }) {
+  const t = await getTranslations("admin");
+  const tf = await getTranslations("feedback");
+  const format = await getFormatter();
+  const rows = await withUser(adminId, (tx) =>
+    tx
+      .select({ item: feedback, name: profiles.name })
+      .from(feedback)
+      .innerJoin(profiles, eq(profiles.id, feedback.userId))
+      .orderBy(asc(feedback.resolved), desc(feedback.createdAt))
+      .limit(200),
+  );
+  return (
+    <section className="flex flex-col gap-4">
+      <h2 className="text-xl font-black">{t("feedbackTitle")}</h2>
+      {rows.length === 0 && <EmptyState icon={MessageSquarePlus} title={t("feedbackEmpty")} body={t("feedbackEmptyBody")} />}
+      <ul className="flex flex-col gap-3">
+        {rows.map(({ item, name }) => (
+          <li key={item.id} className={cn("tile flex flex-col gap-2 p-4", item.resolved && "bg-muted")} data-testid="feedback-item">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <Badge variant={item.resolved ? "outline" : "secondary"}>{tf(`kinds.${item.kind}`)}</Badge>
+              <span className="font-black">{name}</span>
+              <span className="text-muted-foreground">{format.dateTime(item.createdAt, { dateStyle: "medium", timeStyle: "short" })}</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Badge variant={p.role === "admin" ? "default" : "outline"}>{p.role}</Badge>
-              {p.id !== adminId && (
-                <form action={setUserRole}>
-                  <input type="hidden" name="id" value={p.id} />
-                  <input type="hidden" name="role" value={p.role === "admin" ? "learner" : "admin"} />
-                  <Button type="submit" size="sm" variant="outline">
-                    {p.role === "admin" ? t("makeLearner") : t("makeAdmin")}
-                  </Button>
-                </form>
-              )}
-            </div>
+            <p className="whitespace-pre-wrap break-words font-semibold">{item.message}</p>
+            <p className="break-all text-xs text-muted-foreground">
+              {item.page}
+              {item.userAgent && ` · ${item.userAgent}`}
+            </p>
+            <form action={setFeedbackResolved}>
+              <input type="hidden" name="id" value={item.id} />
+              <input type="hidden" name="resolved" value={String(!item.resolved)} />
+              <Button type="submit" size="sm" variant="outline">
+                {item.resolved ? t("feedbackReopen") : t("feedbackResolve")}
+              </Button>
+            </form>
           </li>
         ))}
       </ul>
@@ -173,7 +260,7 @@ async function SpendTab({ adminId }: { adminId: string }) {
       <h2 className="text-xl font-black">{t("spendTitle")}</h2>
       <p className="font-bold text-muted-foreground">{cap === null ? t("capUnset") : t("cap", { cap: usd(cap) })}</p>
       {rows.length === 0 ? (
-        <p className="tile p-6 text-center font-bold text-muted-foreground">{t("noSpend")}</p>
+        <EmptyState icon={Gauge} title={t("noSpend")} />
       ) : (
         <table className="tile w-full overflow-hidden text-left">
           <thead className="bg-muted text-xs uppercase">
@@ -236,6 +323,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </section>
       )}
       {tab === "users" && <UsersTab adminId={admin.id} />}
+      {tab === "feedback" && <FeedbackTab adminId={admin.id} />}
       {tab === "spend" && <SpendTab adminId={admin.id} />}
     </div>
   );

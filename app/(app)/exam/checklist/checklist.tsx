@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useOptimistic, useTransition } from "react";
+import { useOptimistic, useState, useTransition } from "react";
 import { setChecklistItem } from "@/app/actions/exam";
 import { CHECKLIST_ITEMS, type ChecklistItem } from "@/lib/exam-rules";
 import { cn } from "@/lib/utils";
@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 export function Checklist({ initial }: { initial: string[] }) {
   const t = useTranslations("exam.checklist");
   const [, start] = useTransition();
+  const [error, setError] = useState(false);
   const [checked, setChecked] = useOptimistic(new Set(initial), (cur, { item, on }: { item: ChecklistItem; on: boolean }) => {
     const next = new Set(cur);
     if (on) next.add(item);
@@ -22,6 +23,11 @@ export function Checklist({ initial }: { initial: string[] }) {
       <p id="checklist-progress" className="text-sm font-black uppercase tracking-wide text-muted-foreground" aria-live="polite" data-testid="checklist-progress">
         {t("progress", { done: checked.size, total: CHECKLIST_ITEMS.length })}
       </p>
+      {error && (
+        <p role="alert" className="font-bold text-destructive">
+          {t("saveError")}
+        </p>
+      )}
       <ul className="flex flex-col gap-2">
         {CHECKLIST_ITEMS.map((item) => {
           const on = checked.has(item);
@@ -42,7 +48,9 @@ export function Checklist({ initial }: { initial: string[] }) {
                     const value = e.target.checked;
                     start(async () => {
                       setChecked({ item, on: value });
-                      await setChecklistItem({ item, checked: value });
+                      // On failure the optimistic tick falls back to what is saved.
+                      const ok = await setChecklistItem({ item, checked: value }).then(() => true, () => false);
+                      setError(!ok);
                     });
                   }}
                 />

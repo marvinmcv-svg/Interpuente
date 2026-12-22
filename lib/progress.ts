@@ -13,7 +13,7 @@ import {
 import { getOrCreatePersonalDeck } from "@/lib/decks";
 import { DRILLS, isDrillUnlocked, MAX_LEVEL, xpFor, type DrillDef } from "@/lib/drills/catalog";
 import { looseNormalize } from "@/lib/drills/text";
-import { publishedTerms } from "@/lib/glossary";
+import { glossaryWords } from "@/lib/glossary";
 
 /** Highest unlocked level. Admins can open everything. */
 export function unlockedLevel(profile: Profile): number {
@@ -146,13 +146,8 @@ export async function feedWeakSpots(tx: Tx, userId: string, errors: DrillError[]
     .filter((e) => e.type !== "addition" && e.source_span.trim())
     .map((e) => ` ${looseNormalize(e.source_span)} `);
   if (!spans.length) return [];
-  const all = await publishedTerms(tx);
-  const hits = all.filter((t) =>
-    [t.english, t.spanish].some((w) => {
-      const n = looseNormalize(w);
-      return n.length > 2 && spans.some((s) => s.includes(` ${n} `));
-    }),
-  );
+  const all = await glossaryWords(tx);
+  const hits = all.filter((t) => t.needles.some((n) => spans.some((s) => s.includes(n))));
   if (!hits.length) return [];
   const deck = await getOrCreatePersonalDeck(tx, userId);
   const picked = hits.slice(0, max);
@@ -166,12 +161,9 @@ export async function feedWeakSpots(tx: Tx, userId: string, errors: DrillError[]
 /** Glossary terms mentioned in a text (for "Add to deck" on drill results). */
 export async function termsInText(tx: Tx, text: string, max = 6) {
   const hay = ` ${looseNormalize(text)} `;
-  const all = await publishedTerms(tx);
+  const all = await glossaryWords(tx);
   return all
-    .filter((t) => [t.english, t.spanish].some((w) => {
-      const n = looseNormalize(w);
-      return n.length > 2 && hay.includes(` ${n} `);
-    }))
+    .filter((t) => t.needles.some((n) => hay.includes(n)))
     .slice(0, max)
     .map((t) => ({ id: t.id, english: t.english, spanish: t.spanish }));
 }

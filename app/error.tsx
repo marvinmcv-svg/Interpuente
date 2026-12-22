@@ -1,16 +1,11 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
+import { ErrorScreen } from "@/components/error-screen";
 
-export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
-  const t = useTranslations("errors");
+export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-5 px-5 text-center">
-      <h1 className="text-2xl font-black">{t("generic")}</h1>
-      <Button size="lg" onClick={reset}>
-        OK
-      </Button>
+    <main className="flex min-h-dvh flex-col">
+      <ErrorScreen error={error} reset={reset} />
     </main>
   );
 }

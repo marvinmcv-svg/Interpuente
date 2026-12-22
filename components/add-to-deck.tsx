@@ -53,7 +53,7 @@ export function AddToDeck({
 
   const add = (deck: DeckOption) =>
     start(async () => {
-      const res = await addTermToDeck({ termId, deckId: deck.id });
+      const res = await addTermToDeck({ termId, deckId: deck.id }).catch(() => ({ ok: false as const }));
       setOpen(false);
       if (!res.ok) {
         setMessage({ kind: "error", text: t("error") });

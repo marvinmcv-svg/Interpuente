@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { loginAs, resetLearner, setLevel, USERS } from "./support";
 
-/** Every Phase 2 screen renders without errors (learner with all levels unlocked). */
+/** Every screen renders without errors (learner with all levels unlocked). */
 const SCREENS = [
   "/",
   "/practice",
@@ -28,6 +28,15 @@ const SCREENS = [
   "/notes/exercises/growing-segments",
   "/notes/exercises/notes-vs-memory",
   "/checkpoint/5",
+  "/decks",
+  "/glossary",
+  "/review",
+  "/captions",
+  "/captions/sessions",
+  "/exam",
+  "/exam/checklist",
+  "/exam/written",
+  "/exam/oral",
   "/settings",
 ];
 
@@ -42,6 +51,7 @@ test("all practice and notes screens render", async ({ page }) => {
     const res = await page.goto(path);
     expect(res?.status(), path).toBeLessThan(400);
     await expect(page.locator("main").first(), path).toBeVisible();
+    await expect(page.getByTestId("error-screen"), path).toHaveCount(0);
     await expect(page.getByText("Application error"), path).toHaveCount(0);
   }
   expect(errors).toEqual([]);

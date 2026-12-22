@@ -1,6 +1,6 @@
 import "server-only";
 import { and, eq, gte, sum } from "drizzle-orm";
-import { withUser } from "@/db";
+import { withUser, type Tx } from "@/db";
 import { aiUsage } from "@/db/schema";
 
 export class AiCapReachedError extends Error {
@@ -28,23 +28,47 @@ function startOfMonthUtc(now = new Date()): Date {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
 }
 
-export async function spentThisMonthUsd(userId: string): Promise<number> {
-  const [row] = await withUser(userId, (tx) =>
-    tx
-      .select({ total: sum(aiUsage.costUsd) })
-      .from(aiUsage)
-      .where(and(eq(aiUsage.userId, userId), gte(aiUsage.createdAt, startOfMonthUtc()))),
-  );
+export async function spentSinceMonthStart(tx: Tx, userId: string): Promise<number> {
+  const [row] = await tx
+    .select({ total: sum(aiUsage.costUsd) })
+    .from(aiUsage)
+    .where(and(eq(aiUsage.userId, userId), gte(aiUsage.createdAt, startOfMonthUtc())));
   return Number(row?.total ?? 0);
 }
 
-/** Throws if the user may not make another paid AI call this month. */
-export async function assertWithinCap(userId: string): Promise<void> {
+export function spentThisMonthUsd(userId: string): Promise<number> {
+  return withUser(userId, (tx) => spentSinceMonthStart(tx, userId));
+}
+
+/**
+ * Throws if the user may not make another AI call this month. Paid calls need a
+ * configured cap (`requireCap`); without one, unpaid (mock) calls are allowed.
+ */
+export async function assertWithinCap(userId: string, opts: { requireCap?: boolean } = { requireCap: true }): Promise<void> {
   const cap = monthlyCapUsd();
   if (cap === null) {
-    throw new AiNotConfiguredError("AI_MONTHLY_CAP_USD is not set");
+    if (opts.requireCap) throw new AiNotConfiguredError("AI_MONTHLY_CAP_USD is not set");
+    return;
   }
   if ((await spentThisMonthUsd(userId)) >= cap) throw new AiCapReachedError();
+}
+
+export type AiQuota = { spentUsd: number; capUsd: number | null; reached: boolean; resetsAt: Date };
+
+/** This month's AI spend for the settings page and the "limit reached" banner. */
+export function aiQuotaFrom(spentUsd: number): AiQuota {
+  const capUsd = monthlyCapUsd();
+  const now = new Date();
+  return {
+    spentUsd,
+    capUsd,
+    reached: capUsd !== null && spentUsd >= capUsd,
+    resetsAt: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)),
+  };
+}
+
+export async function aiQuota(userId: string): Promise<AiQuota> {
+  return aiQuotaFrom(await spentThisMonthUsd(userId));
 }
 
 export async function recordUsage(userId: string, job: string, costUsd: number) {

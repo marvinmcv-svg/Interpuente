@@ -44,7 +44,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         </div>
       </section>
       <aside className="flex gap-3 rounded-2xl bg-xp/20 p-4">
-        <Lightbulb className="size-6 shrink-0 text-xp-shadow dark:text-xp" aria-hidden />
+        <Lightbulb className="size-6 shrink-0 text-xp-text" aria-hidden />
         <p className="font-semibold">{lesson.tip[locale]}</p>
       </aside>
       <div className="flex flex-wrap gap-3">

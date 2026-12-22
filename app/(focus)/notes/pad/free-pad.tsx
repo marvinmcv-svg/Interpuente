@@ -25,7 +25,7 @@ export function FreePad({ exam, selectTool }: { exam: boolean; selectTool: boole
     if (!snap) return;
     setBusy(true);
     setError(false);
-    const res = await savePad({ ...snap, drillType: null, itemKey: null });
+    const res = await savePad({ ...snap, drillType: null, itemKey: null }).catch(() => ({ ok: false as const }));
     setBusy(false);
     if (res.ok) router.push(`/notes/notebook/${res.id}`);
     else setError(true);

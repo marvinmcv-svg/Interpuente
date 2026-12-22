@@ -43,7 +43,7 @@ export function SessionReview({
     const difficult = !lines[index]!.difficult;
     setLines((ls) => ls.map((l, i) => (i === index ? { ...l, difficult } : l)));
     start(async () => {
-      const res = await setLineDifficult({ sessionId, index, difficult });
+      const res = await setLineDifficult({ sessionId, index, difficult }).catch(() => ({ ok: false as const }));
       if (!res.ok) setLines((ls) => ls.map((l, i) => (i === index ? { ...l, difficult: !difficult } : l)));
     });
   };
@@ -106,7 +106,7 @@ export function SessionReview({
                       data-testid="mark-difficult"
                       className={cn(
                         "rounded-lg p-1.5 outline-none focus-visible:ring-4 focus-visible:ring-ring/40",
-                        line.difficult ? "bg-streak/20 text-streak" : "text-muted-foreground hover:bg-muted",
+                        line.difficult ? "bg-streak/20 text-streak-text" : "text-muted-foreground hover:bg-muted",
                       )}
                     >
                       <Flag className={cn("size-5", line.difficult && "fill-streak")} aria-hidden />

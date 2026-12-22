@@ -72,6 +72,8 @@ export function SymbolDrill({ cards, bank, total }: { cards: Sym[]; bank: Sym[];
   const [mode, setMode] = useState<"draw" | "pick">(bank.length >= 4 ? "pick" : "draw");
   const [revealed, setRevealed] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(false);
   const card = cards[index];
 
   const options = useMemo(() => {
@@ -95,7 +97,15 @@ export function SymbolDrill({ cards, bank, total }: { cards: Sym[]; bank: Sym[];
   }
 
   const rate = async (rating: number) => {
-    await reviewSymbol({ id: card.id, rating });
+    if (saving) return;
+    setSaving(true);
+    setError(false);
+    const res = await reviewSymbol({ id: card.id, rating }).catch(() => ({ ok: false as const }));
+    setSaving(false);
+    if (!res.ok) {
+      setError(true);
+      return;
+    }
     setRevealed(false);
     setPicked(null);
     setIndex((i) => i + 1);
@@ -152,9 +162,14 @@ export function SymbolDrill({ cards, bank, total }: { cards: Sym[]; bank: Sym[];
             {mode === "draw" && <SymbolGlyph strokes={card.strokes} label={card.meaning} className="size-32" />}
             {mode === "pick" && <p className={cn("font-black", picked === card.id ? "text-primary" : "text-destructive")}>{picked === card.id ? td("correct") : td("incorrect")}</p>}
             <p className="font-bold">{t("howWell")}</p>
+            {error && (
+              <p role="alert" className="font-bold text-destructive">
+                {td("errors.failed")}
+              </p>
+            )}
             <div className="grid w-full grid-cols-4 gap-2">
               {([1, 2, 3, 4] as const).map((r) => (
-                <Button key={r} variant={r === 1 ? "destructive" : r === 3 ? "default" : "outline"} onClick={() => rate(r)}>
+                <Button key={r} variant={r === 1 ? "destructive" : r === 3 ? "default" : "outline"} disabled={saving} onClick={() => rate(r)}>
                   {t(`ratings.${r}`)}
                 </Button>
               ))}

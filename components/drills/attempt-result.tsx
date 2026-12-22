@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 const MARK_CLASS: Record<string, string> = {
   omission: "bg-destructive-soft text-destructive decoration-destructive underline decoration-2 underline-offset-4",
-  substitution: "bg-streak/20 text-[#9a5a00] dark:text-streak underline decoration-wavy decoration-streak underline-offset-4",
+  substitution: "bg-streak/20 text-streak-text underline decoration-wavy decoration-streak underline-offset-4",
   addition: "bg-secondary-soft text-secondary-shadow dark:text-secondary underline decoration-dotted underline-offset-4",
   register: "bg-[#f3e8ff] text-[#7c3aed] dark:bg-[#2e1f45] dark:text-[#c4a5ff]",
 };
@@ -42,7 +42,7 @@ function Marked({ text, spans, lang }: { text: string; spans: { text: string; ki
 
 export function ScoreBadge({ score, xp }: { score: number; xp: number }) {
   const t = useTranslations("drills.result");
-  const tone = score >= 80 ? "text-primary" : score >= 60 ? "text-streak" : "text-destructive";
+  const tone = score >= 80 ? "text-primary" : score >= 60 ? "text-streak-text" : "text-destructive";
   return (
     <div className="flex items-center justify-between gap-4">
       <div>

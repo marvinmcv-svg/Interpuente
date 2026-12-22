@@ -101,7 +101,10 @@
     "retry": "Reintentar",
     "expansion": "Significa",
     "showMore": "Detalles",
-    "showLess": "Ocultar detalles"
+    "showLess": "Ocultar detalles",
+    "emptyTitle": "El glosario está vacío",
+    "emptyBody": "Los términos aparecen aquí cuando un admin los publica.",
+    "clearFilters": "Borrar búsqueda y filtros"
   },
   "regions": {
     "mexican": "México",
@@ -134,7 +137,9 @@
     "removeLabel": "Quitar {term} de este mazo",
     "back": "Todos los mazos",
     "levelTag": "Nivel {level}",
-    "notFound": "No se encontró el mazo."
+    "notFound": "No se encontró el mazo.",
+    "sharedEmpty": "Aún no hay mazos compartidos",
+    "studyLabel": "Estudiar {deck}"
   },
   "review": {
     "title": "Repaso",
@@ -172,7 +177,8 @@
       "import": "Importar",
       "generate": "Generar",
       "users": "Usuarios",
-      "spend": "Gasto de IA"
+      "spend": "Gasto de IA",
+      "feedback": "Comentarios"
     },
     "reviewTitle": "Borradores pendientes de revisión",
     "reviewEmpty": "No hay borradores para revisar.",
@@ -205,7 +211,6 @@
     "inviteEmail": "Correo electrónico",
     "inviteSubmit": "Enviar invitación",
     "invited": "Invitación enviada a {email}.",
-    "inviteError": "No se pudo enviar la invitación: {message}",
     "role": "Rol",
     "makeAdmin": "Hacer admin",
     "makeLearner": "Hacer alumno",
@@ -214,12 +219,35 @@
     "capUnset": "Límite mensual sin definir (AI_MONTHLY_CAP_USD).",
     "spent": "Gastado",
     "user": "Usuario",
-    "noSpend": "Sin uso de IA este mes."
+    "noSpend": "Sin uso de IA este mes.",
+    "inviteHelp": "Recibirá un correo con un enlace de un solo uso. Envíalo de nuevo si vence.",
+    "pendingTitle": "Por unirse ({count})",
+    "invitedOn": "Invitación del {date}",
+    "resend": "Reenviar",
+    "resendLabel": "Reenviar la invitación a {email}",
+    "resent": "Enviada",
+    "cancelInvite": "Cancelar",
+    "cancelInviteLabel": "Cancelar la invitación a {email}",
+    "lastSignIn": "Último acceso: {date}",
+    "neverSignedIn": "Nunca ha entrado",
+    "accountsError": "No se pudieron cargar los correos ni las invitaciones pendientes. Recarga la página.",
+    "feedbackTitle": "Comentarios de colegas",
+    "feedbackEmpty": "Aún no hay comentarios",
+    "feedbackEmptyBody": "Aquí aparecen los mensajes enviados con el botón de comentarios.",
+    "feedbackResolve": "Marcar como resuelto",
+    "feedbackReopen": "Reabrir",
+    "inviteErrors": {
+      "invalid_email": "Escribe un correo válido.",
+      "already_member": "Esa persona ya se unió.",
+      "too_soon": "Se acaba de enviar un correo. Espera un minuto e inténtalo de nuevo.",
+      "failed": "No se pudo enviar la invitación. Inténtalo de nuevo en un momento."
+    }
   },
   "ai": {
     "capReached": "Llegaste al límite mensual de práctica con IA. Se renueva el día 1.",
     "notConfigured": "Las funciones de IA aún no están configuradas. Consulta con tu admin.",
-    "failed": "El servicio de IA no respondió bien. Inténtalo de nuevo en un momento."
+    "failed": "El servicio de IA no respondió bien. Inténtalo de nuevo en un momento.",
+    "limitBanner": "Llegaste al límite mensual de IA. Las grabaciones, el audio y los subtítulos vuelven el {date}; las tarjetas y los cuestionarios siguen funcionando."
   },
   "settings": {
     "title": "Ajustes",
@@ -236,7 +264,12 @@
     "signedInAs": "Sesión iniciada como {email}",
     "about": "Acerca de",
     "notACourse": "InterPuente es una herramienta de práctica. No reemplaza el curso de 40 horas de interpretación médica que exige la certificación.",
-    "more": "Más"
+    "more": "Más",
+    "aiUsage": "Uso de IA este mes",
+    "aiNoCap": "{spent} usados. Aún no hay un límite mensual.",
+    "aiSpent": "{spent} de {cap}",
+    "aiResets": "Se renueva el {date}.",
+    "aiReached": "Límite alcanzado. Se renueva el {date}."
   },
   "offline": {
     "title": "Sin conexión",
@@ -246,7 +279,14 @@
   "errors": {
     "generic": "Algo salió mal. Inténtalo de nuevo.",
     "notFound": "No se encontró la página.",
-    "home": "Ir al inicio"
+    "home": "Ir al inicio",
+    "title": "Esta pantalla no se cargó",
+    "body": "Algo falló de nuestro lado. Lo que ya terminaste está guardado.",
+    "offlineTitle": "Sin conexión",
+    "offlineBody": "Revisa tu conexión e inténtalo de nuevo. El glosario funciona sin conexión.",
+    "retry": "Reintentar",
+    "code": "Código de error: {code}",
+    "notFoundBody": "Quizá se eliminó o el enlace es incorrecto."
   },
   "drillNames": {
     "ethics": "Casos de ética",
@@ -339,7 +379,8 @@
       "micDenied": "Se bloqueó el acceso al micrófono. Permítalo en la configuración del navegador.",
       "unsupported": "Este navegador no permite grabar.",
       "audio": "No se pudo reproducir el audio.",
-      "failed": "Algo salió mal. Inténtelo de nuevo."
+      "failed": "Algo salió mal. Inténtelo de nuevo.",
+      "notSaved": "No se pudo guardar su puntaje. Revise su conexión."
     },
     "errorTypes": {
       "omission": "Omisión",
@@ -422,7 +463,8 @@
       "privacy": "Las fotos se guardan en su carpeta privada. Nunca fotografíe datos reales de pacientes.",
       "check": "Revisar mis notas",
       "checking": "Revisando…"
-    }
+    },
+    "noContentBody": "Los ejercicios nuevos aparecen aquí cuando un admin los publica."
   },
   "notesCheck": {
     "checkMyNotes": "Revisar mis notas",
@@ -777,7 +819,40 @@
           "title": "Plazo del examen oral",
           "detail": "Presenta el examen oral dentro de los 2 años siguientes a aprobar el escrito."
         }
-      }
+      },
+      "saveError": "Ese cambio no se guardó. Inténtelo de nuevo."
     }
+  },
+  "invite": {
+    "title": "Tienes una invitación",
+    "subtitle": "InterPuente es práctica para intérpretes médicos de español e inglés. Dinos tu nombre para empezar.",
+    "name": "Tu nombre",
+    "nameError": "Escribe tu nombre.",
+    "accept": "Unirme a InterPuente",
+    "accepting": "Entrando…",
+    "note": "No necesitas contraseña. La próxima vez, entra con un enlace enviado a tu correo.",
+    "expiredTitle": "Esta invitación ya venció",
+    "expiredBody": "Los enlaces sirven una sola vez y vencen pronto. Escribe tu correo en la siguiente pantalla y te enviaremos uno nuevo.",
+    "getNew": "Pedir otro enlace"
+  },
+  "feedback": {
+    "open": "Enviar comentarios",
+    "title": "Enviar comentarios",
+    "close": "Cerrar",
+    "kindLabel": "¿De qué se trata?",
+    "kinds": {
+      "bug": "Algo falló",
+      "idea": "Una idea",
+      "content": "Contenido incorrecto",
+      "other": "Otra cosa"
+    },
+    "messageLabel": "Tu mensaje",
+    "placeholder": "¿Qué pasó y qué esperabas?",
+    "privacy": "También enviamos la pantalla en la que estás y la versión de tu navegador. Nunca incluyas información de pacientes.",
+    "send": "Enviar",
+    "failed": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.",
+    "tooMany": "Llegaste al límite de hoy. Inténtalo mañana.",
+    "thanks": "¡Gracias! Tu mensaje se envió.",
+    "done": "Listo"
   }
 }

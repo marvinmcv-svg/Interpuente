@@ -3,6 +3,8 @@ import { ChevronRight, NotebookTabs } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { EmptyState } from "@/components/empty-state";
+import { buttonVariants } from "@/components/ui/button";
 import { withUser } from "@/db";
 import { notePads } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
@@ -37,7 +39,11 @@ export default async function NotebookPage() {
         <p className="font-semibold text-muted-foreground">{t("notebook.subtitle")}</p>
       </div>
       {pads.length === 0 ? (
-        <p className="tile p-6 text-center font-semibold text-muted-foreground">{t("notebook.empty")}</p>
+        <EmptyState icon={NotebookTabs} title={t("notebook.empty")}>
+          <Link href="/notes/pad" className={buttonVariants({ variant: "secondary" })}>
+            {t("pad.title")}
+          </Link>
+        </EmptyState>
       ) : (
         [...days].map(([day, list]) => (
           <section key={day} className="flex flex-col gap-2">

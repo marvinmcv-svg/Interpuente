@@ -106,7 +106,12 @@ export function LiveCaptions({ decks }: { decks: DeckOption[] }) {
     setStatus("starting");
     let id = sessionRef.current;
     if (!id) {
-      id = (await startLiveSession()).id;
+      id = (await startLiveSession().catch(() => null))?.id ?? null;
+      if (!id) {
+        setError(td("errors.failed"));
+        setStatus("idle");
+        return;
+      }
       sessionRef.current = id;
       setSessionId(id);
     }

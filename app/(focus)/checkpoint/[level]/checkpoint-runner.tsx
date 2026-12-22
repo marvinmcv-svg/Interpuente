@@ -3,13 +3,13 @@
 import { Loader2, PartyPopper, RotateCcw, Trophy } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { submitDrillCheckpoint, submitQuiz, type CheckpointResult } from "@/app/actions/checkpoints";
 import type { DeckOption } from "@/components/add-to-deck";
 import { McqRunner } from "@/components/drills/mcq-runner";
 import { SpeechSequence } from "@/components/drills/speech-sequence";
 import { SightTimer, sightSeconds } from "@/components/drills/sight-timer";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import type { QuizQuestion } from "@/lib/checkpoints";
 import type { AttemptResult } from "@/lib/drills/types";
 import type { ScenarioSummary } from "@/lib/drills/scenarios";
@@ -86,9 +86,23 @@ export function QuizCheckpoint({ level, questions, locale }: { level: number; qu
 
 function DrillOutcome({ level, results }: { level: number; results: AttemptResult[] }) {
   const [result, setResult] = useState<CheckpointResult | null>(null);
-  useEffect(() => {
-    void submitDrillCheckpoint({ level, attemptIds: results.map((r) => r.attemptId) }).then(setResult);
+  const [failed, setFailed] = useState(false);
+  const t = useTranslations("errors");
+  const send = useCallback(() => {
+    setFailed(false);
+    submitDrillCheckpoint({ level, attemptIds: results.map((r) => r.attemptId) }).then(setResult, () => setFailed(true));
   }, [level, results]);
+  useEffect(send, [send]);
+  if (failed) {
+    return (
+      <div role="alert" className="flex flex-1 flex-col items-center justify-center gap-5 py-16 text-center">
+        <p className="text-lg font-bold">{t("generic")}</p>
+        <Button size="lg" onClick={send}>
+          <RotateCcw aria-hidden /> {t("retry")}
+        </Button>
+      </div>
+    );
+  }
   return <Outcome level={level} result={result} />;
 }
 

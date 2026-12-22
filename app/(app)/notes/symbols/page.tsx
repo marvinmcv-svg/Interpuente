@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { deleteSymbol } from "@/app/actions/notes";
+import { EmptyState } from "@/components/empty-state";
 import { SymbolGlyph } from "@/components/notepad/symbol-glyph";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { withUser } from "@/db";
@@ -40,7 +41,7 @@ export default async function SymbolsPage() {
         </div>
       </div>
       {rows.length === 0 ? (
-        <p className="tile p-6 text-center font-semibold text-muted-foreground">{t("empty")}</p>
+        <EmptyState icon={Shapes} title={t("empty")} />
       ) : (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3" data-testid="symbol-list">
           {rows.map((s) => (

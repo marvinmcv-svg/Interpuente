@@ -4,6 +4,9 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  // Send metadata in <head> to everyone instead of streaming it into the body:
+  // browsers ignore a manifest link there, which makes installing the app unreliable.
+  htmlLimitedBots: /.*/,
   experimental: {
     // Note pads (strokes with per-point timestamps) are saved through server actions.
     serverActions: { bodySizeLimit: "8mb" },

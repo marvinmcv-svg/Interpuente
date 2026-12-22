@@ -7,8 +7,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { withUser } from "@/db";
 import { decks } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
-import { countDue } from "@/lib/flashcards";
-import { streakDays, suggestedDrill, unlockedLevel } from "@/lib/progress";
+import { learnerStats } from "@/lib/learner-stats";
+import { suggestedDrill, unlockedLevel } from "@/lib/progress";
 import { DRILL_ICONS, DRILL_TONES } from "@/components/drills/drill-icon";
 import { cn } from "@/lib/utils";
 
@@ -16,10 +16,9 @@ export default async function HomePage() {
   const user = await requireUser();
   const t = await getTranslations();
   const level = user.profile.currentLevel;
-  const { due, levelDecks, drill, streak } = await withUser(user.id, async (tx) => ({
-    due: await countDue(tx, user.id),
+  const { due, streak } = await learnerStats(user.id, user.profile.timeZone);
+  const { levelDecks, drill } = await withUser(user.id, async (tx) => ({
     drill: await suggestedDrill(tx, user.id, unlockedLevel(user.profile)),
-    streak: await streakDays(tx, user.id, user.profile.timeZone),
     levelDecks: await tx
       .select({ id: decks.id, level: decks.level })
       .from(decks)
@@ -35,11 +34,11 @@ export default async function HomePage() {
       {/* Unit banner */}
       <section className="press flex items-center justify-between gap-4 rounded-2xl bg-primary p-5 text-primary-foreground [--press-shadow:var(--primary-shadow)]">
         <div>
-          <p className="text-xs font-black uppercase tracking-widest opacity-80">
+          <p className="text-xs font-black uppercase tracking-widest">
             {t("home.unit", { level })}
           </p>
           <h1 className="text-2xl font-black">{t(`levels.${level}.name` as "levels.1.name")}</h1>
-          <p className="mt-1 text-sm font-semibold opacity-90">
+          <p className="mt-1 text-sm font-semibold">
             {t(`levels.${level}.blurb` as "levels.1.blurb")}
           </p>
         </div>
@@ -89,7 +88,7 @@ export default async function HomePage() {
           </span>
         </Link>
         <section className="tile flex items-center gap-3 p-5" aria-label={t("stats.streak", { count: streak.days })}>
-          <Flame className={cn("size-10", streak.today ? "fill-streak/30 text-streak" : "text-muted-foreground")} aria-hidden />
+          <Flame className={cn("size-10", streak.today ? "fill-streak/30 text-streak-text" : "text-muted-foreground")} aria-hidden />
           <span className="flex flex-col">
             <span className="text-2xl font-black">{streak.days}</span>
             <span className="text-sm font-semibold text-muted-foreground">{streak.today ? t("home.streakToday") : t("home.streakKeep")}</span>

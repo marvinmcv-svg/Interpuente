@@ -8,9 +8,11 @@ import { withUser } from "@/db";
 import { examItems, profiles, scenarios, terms } from "@/db/schema";
 import { getDrafter } from "@/lib/ai/draft";
 import { llmProvider } from "@/lib/ai/claude";
-import { AiCapReachedError, AiNotConfiguredError, assertWithinCap, recordUsage } from "@/lib/ai/usage";
+import { runAiJob } from "@/lib/ai/jobs";
+import { AiCapReachedError, AiNotConfiguredError } from "@/lib/ai/usage";
 import { requireAdmin } from "@/lib/auth";
 import { parseBatch, type ImportKind } from "@/lib/import";
+import { isPendingInvite, sendInvite, type InviteErrorCode } from "@/lib/invites";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 const KindSchema = z.enum(["terms", "scenarios", "exam_items"]);
@@ -146,10 +148,11 @@ export async function generateDrafts(_prev: GenerateState, formData: FormData): 
   });
   if (!input.success) return { status: "error", code: "failed" };
   try {
-    if (llmProvider() === "claude") await assertWithinCap(admin.id);
     const existing = await withUser(admin.id, (tx) => tx.select({ english: terms.english }).from(terms));
-    const result = await getDrafter().draftTerms({ ...input.data, avoid: existing.map((e) => e.english) });
-    if (result.costUsd > 0) await recordUsage(admin.id, "draft_terms", result.costUsd);
+    const result = await runAiJob(admin.id, "draft_terms", llmProvider() === "claude", async () => {
+      const r = await getDrafter().draftTerms({ ...input.data, avoid: existing.map((e) => e.english) });
+      return { value: r, costUsd: r.costUsd };
+    });
     const rows = await withUser(admin.id, (tx) =>
       tx
         .insert(terms)
@@ -182,20 +185,34 @@ export async function generateDrafts(_prev: GenerateState, formData: FormData): 
   }
 }
 
-export type InviteState = { status: "idle" } | { status: "sent"; email: string } | { status: "error"; message: string };
+export type InviteState =
+  | { status: "idle" }
+  | { status: "sent"; email: string }
+  | { status: "error"; code: InviteErrorCode };
 
+/** Invites a colleague, or re-sends a pending invitation. */
 export async function inviteUser(_prev: InviteState, formData: FormData): Promise<InviteState> {
   await requireAdmin();
   const email = z.string().trim().toLowerCase().email().safeParse(formData.get("email"));
-  if (!email.success) return { status: "error", message: "invalid email" };
+  if (!email.success) return { status: "error", code: "invalid_email" };
   const h = await headers();
-  const origin = h.get("origin") ?? `https://${h.get("host")}`;
-  const { error } = await createSupabaseAdminClient().auth.admin.inviteUserByEmail(email.data, {
-    redirectTo: `${origin}/auth/confirm`,
-  });
-  if (error) return { status: "error", message: error.message };
+  const code = await sendInvite(email.data, h.get("origin") ?? `https://${h.get("host")}`);
+  if (code) return { status: "error", code };
   revalidatePath("/admin");
   return { status: "sent", email: email.data };
+}
+
+/** Withdraws an invitation nobody has accepted. Never removes someone who has joined. */
+export async function cancelInvite(formData: FormData) {
+  await requireAdmin();
+  const id = z.string().uuid().parse(formData.get("id"));
+  const auth = createSupabaseAdminClient().auth.admin;
+  const { data } = await auth.getUserById(id);
+  if (data.user && isPendingInvite(data.user)) {
+    const { error } = await auth.deleteUser(id);
+    if (error) throw error;
+  }
+  revalidatePath("/admin");
 }
 
 export async function setUserRole(formData: FormData) {

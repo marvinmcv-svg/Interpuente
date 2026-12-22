@@ -14,7 +14,7 @@ function safeNext(value: string | null): string {
   return value;
 }
 
-/** Magic-link and invitation landing: verifies the token hash, sets the session cookie. */
+/** Magic-link landing: verifies the token hash, sets the session cookie. */
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const tokenHash = searchParams.get("token_hash");
@@ -29,6 +29,14 @@ export async function GET(request: NextRequest) {
   };
 
   if (!tokenHash || !type || !OTP_TYPES.includes(type)) return fail();
+
+  // Invitations are accepted with a button press on their own page.
+  if (type === "invite") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/invite";
+    url.search = `?token_hash=${encodeURIComponent(tokenHash)}`;
+    return NextResponse.redirect(url);
+  }
 
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });

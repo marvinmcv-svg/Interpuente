@@ -2,13 +2,14 @@ import { Captions, ChevronRight, GraduationCap, Layers, NotebookTabs, Shapes, Sh
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { setLanguage, setTheme, updateName } from "@/app/actions/settings";
 import { SignOutButton } from "@/components/sign-out-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { requireUser } from "@/lib/auth";
+import { learnerStats } from "@/lib/learner-stats";
 import { isThemePref, THEME_COOKIE } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -40,6 +41,10 @@ export default async function SettingsPage() {
   const t = await getTranslations("settings");
   const tn = await getTranslations("nav");
   const locale = await getLocale();
+  const format = await getFormatter();
+  const { quota } = await learnerStats(user.id, user.profile.timeZone);
+  const usd = (n: number) => format.number(n, { style: "currency", currency: "USD" });
+  const pct = quota.capUsd ? Math.min(100, Math.round((100 * quota.spentUsd) / quota.capUsd)) : 0;
   const themeCookie = (await cookies()).get(THEME_COOKIE)?.value;
   const theme = isThemePref(themeCookie) ? themeCookie : "system";
 
@@ -95,6 +100,32 @@ export default async function SettingsPage() {
           </div>
         </form>
         <SignOutButton label={t("signOut")} />
+      </section>
+
+      <section className="tile flex flex-col gap-3 p-5" aria-labelledby="ai-usage" data-testid="ai-usage">
+        <h2 id="ai-usage" className="text-lg font-black">{t("aiUsage")}</h2>
+        {quota.capUsd === null ? (
+          <p className="text-sm font-semibold text-muted-foreground">{t("aiNoCap", { spent: usd(quota.spentUsd) })}</p>
+        ) : (
+          <>
+            <p className="font-bold">{t("aiSpent", { spent: usd(quota.spentUsd), cap: usd(quota.capUsd) })}</p>
+            <div
+              role="progressbar"
+              aria-label={t("aiUsage")}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={pct}
+              className="h-3 overflow-hidden rounded-full bg-muted"
+            >
+              <div className={cn("h-full rounded-full", quota.reached ? "bg-destructive" : "bg-secondary")} style={{ width: `${Math.max(2, pct)}%` }} />
+            </div>
+            <p className="text-sm font-semibold text-muted-foreground">
+              {t(quota.reached ? "aiReached" : "aiResets", {
+                date: format.dateTime(quota.resetsAt, { month: "long", day: "numeric", timeZone: "UTC" }),
+              })}
+            </p>
+          </>
+        )}
       </section>
 
       <section className="tile flex flex-col gap-2 p-5">

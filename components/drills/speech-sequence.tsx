@@ -1,10 +1,11 @@
 "use client";
 
-import { PartyPopper, Sparkles } from "lucide-react";
+import { Dumbbell, PartyPopper, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { DeckOption } from "@/components/add-to-deck";
+import { EmptyState } from "@/components/empty-state";
 import { buttonVariants } from "@/components/ui/button";
 import type { AttemptResult } from "@/lib/drills/types";
 import { cn } from "@/lib/utils";
@@ -45,7 +46,7 @@ export function SpeechSequence({
   if (steps.length === 0) {
     return (
       <DrillFrame title={title} mic={false} closeHref={closeHref}>
-        <p className="py-16 text-center font-bold text-muted-foreground">{t("noContent")}</p>
+        <EmptyState icon={Dumbbell} title={t("noContent")} body={t("noContentBody")} className="my-10" />
       </DrillFrame>
     );
   }

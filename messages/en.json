@@ -101,7 +101,10 @@
     "retry": "Try again",
     "expansion": "Stands for",
     "showMore": "Details",
-    "showLess": "Hide details"
+    "showLess": "Hide details",
+    "emptyTitle": "The glossary is empty",
+    "emptyBody": "Terms appear here once an admin publishes them.",
+    "clearFilters": "Clear search and filters"
   },
   "regions": {
     "mexican": "Mexican",
@@ -134,7 +137,9 @@
     "removeLabel": "Remove {term} from this deck",
     "back": "All decks",
     "levelTag": "Level {level}",
-    "notFound": "Deck not found."
+    "notFound": "Deck not found.",
+    "sharedEmpty": "No shared decks yet",
+    "studyLabel": "Study {deck}"
   },
   "review": {
     "title": "Review",
@@ -172,7 +177,8 @@
       "import": "Import",
       "generate": "Generate",
       "users": "Users",
-      "spend": "AI spend"
+      "spend": "AI spend",
+      "feedback": "Feedback"
     },
     "reviewTitle": "Drafts waiting for review",
     "reviewEmpty": "No drafts to review.",
@@ -205,7 +211,6 @@
     "inviteEmail": "Email",
     "inviteSubmit": "Send invitation",
     "invited": "Invitation sent to {email}.",
-    "inviteError": "Couldn't send the invitation: {message}",
     "role": "Role",
     "makeAdmin": "Make admin",
     "makeLearner": "Make learner",
@@ -214,12 +219,35 @@
     "capUnset": "Monthly cap not set (AI_MONTHLY_CAP_USD).",
     "spent": "Spent",
     "user": "User",
-    "noSpend": "No AI usage this month."
+    "noSpend": "No AI usage this month.",
+    "inviteHelp": "They get an email with a one-time link. Send it again if it expires.",
+    "pendingTitle": "Waiting to join ({count})",
+    "invitedOn": "Invited {date}",
+    "resend": "Send again",
+    "resendLabel": "Send the invitation to {email} again",
+    "resent": "Sent",
+    "cancelInvite": "Cancel",
+    "cancelInviteLabel": "Cancel the invitation to {email}",
+    "lastSignIn": "Last sign-in {date}",
+    "neverSignedIn": "Never signed in",
+    "accountsError": "Couldn't load email addresses and pending invitations. Reload the page.",
+    "feedbackTitle": "Feedback from colleagues",
+    "feedbackEmpty": "No feedback yet",
+    "feedbackEmptyBody": "Messages sent with the feedback button appear here.",
+    "feedbackResolve": "Mark as done",
+    "feedbackReopen": "Reopen",
+    "inviteErrors": {
+      "invalid_email": "Enter a valid email address.",
+      "already_member": "That person has already joined.",
+      "too_soon": "An email was just sent. Wait a minute and try again.",
+      "failed": "Couldn't send the invitation. Try again in a moment."
+    }
   },
   "ai": {
     "capReached": "You've reached this month's AI practice limit. It resets on the 1st.",
     "notConfigured": "AI features aren't set up yet. Ask your admin.",
-    "failed": "The AI service didn't respond properly. Try again in a moment."
+    "failed": "The AI service didn't respond properly. Try again in a moment.",
+    "limitBanner": "You've reached this month's AI limit. Recording, audio and captions are back on {date}; flashcards and quizzes still work."
   },
   "settings": {
     "title": "Settings",
@@ -236,7 +264,12 @@
     "signedInAs": "Signed in as {email}",
     "about": "About",
     "notACourse": "InterPuente is a practice tool. It does not replace the 40-hour medical interpreter training course required for certification.",
-    "more": "More"
+    "more": "More",
+    "aiUsage": "AI use this month",
+    "aiNoCap": "{spent} used. No monthly limit is set yet.",
+    "aiSpent": "{spent} of {cap}",
+    "aiResets": "Resets on {date}.",
+    "aiReached": "Limit reached. Resets on {date}."
   },
   "offline": {
     "title": "You're offline",
@@ -246,7 +279,14 @@
   "errors": {
     "generic": "Something went wrong. Try again.",
     "notFound": "Page not found.",
-    "home": "Go home"
+    "home": "Go home",
+    "title": "This screen didn't load",
+    "body": "Something went wrong on our side. What you already finished is saved.",
+    "offlineTitle": "You're offline",
+    "offlineBody": "Check your connection, then try again. The glossary works offline.",
+    "retry": "Try again",
+    "code": "Error code: {code}",
+    "notFoundBody": "It may have been deleted, or the link is wrong."
   },
   "drillNames": {
     "ethics": "Ethics scenarios",
@@ -339,7 +379,8 @@
       "micDenied": "Microphone access was blocked. Allow it in your browser settings.",
       "unsupported": "Recording is not supported in this browser.",
       "audio": "The audio could not be played.",
-      "failed": "Something went wrong. Please try again."
+      "failed": "Something went wrong. Please try again.",
+      "notSaved": "Your score couldn't be saved. Check your connection."
     },
     "errorTypes": {
       "omission": "Omission",
@@ -422,7 +463,8 @@
       "privacy": "Photos are stored in your private folder. Never photograph real patient information.",
       "check": "Check my notes",
       "checking": "Checking…"
-    }
+    },
+    "noContentBody": "New practice appears here once an admin publishes it."
   },
   "notesCheck": {
     "checkMyNotes": "Check my notes",
@@ -777,7 +819,40 @@
           "title": "Oral exam timing",
           "detail": "Take the oral exam within 2 years of passing the written exam."
         }
-      }
+      },
+      "saveError": "That change wasn't saved. Try again."
     }
+  },
+  "invite": {
+    "title": "You're invited",
+    "subtitle": "InterPuente is practice for Spanish–English medical interpreters. Tell us your name to get started.",
+    "name": "Your name",
+    "nameError": "Enter your name.",
+    "accept": "Join InterPuente",
+    "accepting": "Joining…",
+    "note": "No password needed. Next time, sign in with a link sent to your email.",
+    "expiredTitle": "This invitation has expired",
+    "expiredBody": "Links work once and expire quickly. Enter your email on the next screen and we'll send a new one.",
+    "getNew": "Get a new link"
+  },
+  "feedback": {
+    "open": "Send feedback",
+    "title": "Send feedback",
+    "close": "Close",
+    "kindLabel": "What is it about?",
+    "kinds": {
+      "bug": "Something broke",
+      "idea": "An idea",
+      "content": "Wrong content",
+      "other": "Something else"
+    },
+    "messageLabel": "Your message",
+    "placeholder": "What happened, and what did you expect?",
+    "privacy": "We also send the screen you are on and your browser version. Never include patient information.",
+    "send": "Send",
+    "failed": "Couldn't send it. Check your connection and try again.",
+    "tooMany": "That's the limit for today. Try again tomorrow.",
+    "thanks": "Thank you! Your message was sent.",
+    "done": "Done"
   }
 }

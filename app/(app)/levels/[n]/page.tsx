@@ -50,9 +50,9 @@ export default async function LevelPage({ params }: { params: Promise<{ n: strin
         <ArrowLeft className="size-4" aria-hidden /> {t("levelPage.back")}
       </Link>
       <header className="press rounded-2xl bg-primary p-5 text-primary-foreground [--press-shadow:var(--primary-shadow)]">
-        <p className="text-xs font-black uppercase tracking-widest opacity-80">{t("home.unit", { level: n })}</p>
+        <p className="text-xs font-black uppercase tracking-widest">{t("home.unit", { level: n })}</p>
         <h1 className="text-2xl font-black">{t(`levels.${n}.name` as "levels.1.name")}</h1>
-        <p className="mt-1 text-sm font-semibold opacity-90">{t(`levels.${n}.blurb` as "levels.1.blurb")}</p>
+        <p className="mt-1 text-sm font-semibold">{t(`levels.${n}.blurb` as "levels.1.blurb")}</p>
       </header>
 
       {deck && (
@@ -89,7 +89,7 @@ export default async function LevelPage({ params }: { params: Promise<{ n: strin
 
       <section className="tile flex flex-col gap-3 p-5" aria-labelledby="checkpoint-title">
         <h2 id="checkpoint-title" className="flex items-center gap-2 text-xl font-black">
-          <Trophy className="size-6 text-xp-shadow dark:text-xp" aria-hidden /> {t("checkpoint.title", { level: n })}
+          <Trophy className="size-6 text-xp-text" aria-hidden /> {t("checkpoint.title", { level: n })}
         </h2>
         <p className="font-semibold text-muted-foreground">{t(`checkpoint.describe.${n}` as "checkpoint.describe.1", { pass: PASS_MARK })}</p>
         {passed ? (

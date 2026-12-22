@@ -3,6 +3,7 @@ import { Captions, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { EmptyState } from "@/components/empty-state";
 import { PracticeBanner } from "@/components/practice-banner";
 import { buttonVariants } from "@/components/ui/button";
 import { withUser } from "@/db";
@@ -45,7 +46,7 @@ export default async function CaptionSessionsPage() {
         </Link>
       </div>
       {rows.length === 0 ? (
-        <p className="tile p-6 text-center font-semibold text-muted-foreground">{t("noSessions")}</p>
+        <EmptyState icon={Captions} title={t("noSessions")} />
       ) : (
         <ul className="flex flex-col gap-2" data-testid="session-list">
           {rows.map((r) => (

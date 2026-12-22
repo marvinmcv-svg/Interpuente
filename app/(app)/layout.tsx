@@ -1,19 +1,14 @@
 import { getTranslations } from "next-intl/server";
+import { AiLimitBanner } from "@/components/ai-limit-banner";
 import { BottomNav, SideNav } from "@/components/app-nav";
 import { StatsBar } from "@/components/stats-bar";
 import { TimeZoneSync } from "@/components/time-zone-sync";
-import { withUser } from "@/db";
 import { requireUser } from "@/lib/auth";
-import { countDue } from "@/lib/flashcards";
-import { streakDays, totalXp } from "@/lib/progress";
+import { learnerStats } from "@/lib/learner-stats";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
-  const { due, streak, xp } = await withUser(user.id, async (tx) => ({
-    due: await countDue(tx, user.id),
-    streak: await streakDays(tx, user.id, user.profile.timeZone),
-    xp: await totalXp(tx, user.id),
-  }));
+  const { due, streak, xp, quota } = await learnerStats(user.id, user.profile.timeZone);
   const t = await getTranslations("app");
   const isAdmin = user.profile.role === "admin";
   return (
@@ -27,6 +22,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <TimeZoneSync current={user.profile.timeZone} />
       <SideNav isAdmin={isAdmin} />
       <div className="flex min-w-0 flex-1 flex-col">
+        <AiLimitBanner quota={quota} />
         <header className="sticky top-0 z-30 border-b-2 border-border bg-background/95 px-4 py-3 backdrop-blur md:border-b-0 md:px-8 md:pt-6">
           <div className="mx-auto max-w-3xl">
             <StatsBar

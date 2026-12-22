@@ -1,9 +1,10 @@
 "use client";
 
-import { ChevronDown, Search, WifiOff } from "lucide-react";
+import { BookOpen, ChevronDown, Search, WifiOff } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AddToDeck, type DeckOption } from "@/components/add-to-deck";
+import { EmptyState } from "@/components/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -170,9 +171,23 @@ export function GlossaryBrowser({ decks }: { decks: DeckOption[] }) {
 
       {terms !== null && (
         <>
+          {terms.length === 0 && <EmptyState icon={BookOpen} title={t("emptyTitle")} body={t("emptyBody")} />}
           <p className="text-sm font-bold text-muted-foreground" aria-live="polite">
             {results.length === 0 && q ? t("noResults", { query }) : t("results", { count: results.length })}
           </p>
+          {terms.length > 0 && results.length === 0 && (
+            <Button
+              variant="outline"
+              className="self-start"
+              onClick={() => {
+                setQuery("");
+                setFilter("all");
+                setSystem("");
+              }}
+            >
+              {t("clearFilters")}
+            </Button>
+          )}
           <ul className="flex flex-col gap-3" data-testid="glossary-results">
             {results.map((term) => {
               const expanded = open === term.id;

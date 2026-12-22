@@ -56,13 +56,15 @@ test.describe("row-level security", () => {
 
   test("API keys never reach the browser", async ({ page }) => {
     await loginAs(page, USERS.learner);
-    const bodies: string[] = [];
-    page.on("response", async (res) => {
-      if (res.url().includes("/_next/static/") && res.url().endsWith(".js")) bodies.push(await res.text());
+    const scripts = new Set<string>();
+    page.on("request", (req) => {
+      if (req.url().includes("/_next/static/") && req.url().endsWith(".js")) scripts.add(req.url());
     });
     await page.goto("/glossary");
     await page.waitForLoadState("networkidle");
-    expect(bodies.length).toBeGreaterThan(0);
+    expect(scripts.size).toBeGreaterThan(0);
+    // Download each script separately: a response body is lost if the page navigates first.
+    const bodies = await Promise.all([...scripts].map(async (url) => (await page.request.get(url)).text()));
     const secret = process.env.SUPABASE_SECRET_KEY!;
     for (const body of bodies) {
       expect(body).not.toContain(secret);

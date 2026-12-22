@@ -1,9 +1,10 @@
 "use client";
 
-import { CheckCircle2, PartyPopper, Sparkles, XCircle } from "lucide-react";
+import { CheckCircle2, Dumbbell, PartyPopper, Sparkles, XCircle } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
+import { EmptyState } from "@/components/empty-state";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { DrillFrame } from "./drill-frame";
@@ -51,7 +52,7 @@ export function McqRunner({
   if (questions.length === 0) {
     return (
       <DrillFrame title={title} mic={false} closeHref={closeHref}>
-        <p className="py-16 text-center font-bold text-muted-foreground">{t("noContent")}</p>
+        <EmptyState icon={Dumbbell} title={t("noContent")} body={t("noContentBody")} className="my-10" />
       </DrillFrame>
     );
   }
@@ -106,7 +107,7 @@ export function McqRunner({
       return;
     }
     start(async () => {
-      const fb = await check(q, choice);
+      const fb = await check(q, choice).catch(() => null);
       if (!fb) {
         setError(true);
         return;

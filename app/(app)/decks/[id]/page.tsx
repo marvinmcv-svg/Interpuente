@@ -1,10 +1,11 @@
 import { asc, eq } from "drizzle-orm";
-import { ArrowLeft, Trash2 } from "lucide-react";
+import { ArrowLeft, Layers, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { removeTermFromDeck } from "@/app/actions/decks";
+import { EmptyState } from "@/components/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { withUser } from "@/db";
@@ -49,7 +50,13 @@ export default async function DeckPage({ params }: { params: Promise<{ id: strin
         )}
       </div>
       {rows.length === 0 ? (
-        <div className="tile p-6 text-center font-bold text-muted-foreground">{t("decks.empty")}</div>
+        <EmptyState icon={Layers} title={t("decks.empty")}>
+          {canEdit && (
+            <Link href="/glossary" className={buttonVariants({ variant: "secondary" })}>
+              {t("offline.glossary")}
+            </Link>
+          )}
+        </EmptyState>
       ) : (
         <ul className="flex flex-col gap-2" data-testid="deck-terms">
           {rows.map((r) => (

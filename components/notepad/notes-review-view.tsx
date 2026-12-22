@@ -8,7 +8,7 @@ import type { NotesReviewResult } from "@/lib/drills/types";
 import { cn } from "@/lib/utils";
 
 const ICON = { captured: CheckCircle2, missed: XCircle, unclear: CircleHelp } as const;
-const TONE = { captured: "text-primary", missed: "text-destructive", unclear: "text-streak" } as const;
+const TONE = { captured: "text-primary", missed: "text-destructive", unclear: "text-streak-text" } as const;
 
 /** Results of the notes check: numbers, negations and links found or missed. */
 export function NotesReviewView({ result }: { result: NotesReviewResult }) {

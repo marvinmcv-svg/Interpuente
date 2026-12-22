@@ -42,7 +42,7 @@ export default async function PracticePage({ searchParams }: { searchParams: Pro
         <Captions className="size-10 shrink-0" aria-hidden />
         <span className="flex flex-col">
           <span className="text-lg font-black">{t("captions.title")}</span>
-          <span className="text-sm font-semibold opacity-90">{t("captions.blurb")}</span>
+          <span className="text-sm font-semibold">{t("captions.blurb")}</span>
         </span>
       </Link>
       <ul className="grid gap-3 sm:grid-cols-2">
@@ -80,7 +80,8 @@ export default async function PracticePage({ searchParams }: { searchParams: Pro
                   {body}
                 </Link>
               ) : (
-                <div className="tile flex items-center gap-4 p-4 opacity-70" aria-label={`${t(`drillNames.${d.id}`)}: ${t("practice.locked", { level: d.levels[0] })}`}>
+                <div className="tile flex items-center gap-4 bg-muted p-4">
+                  <span className="sr-only">{t("practice.locked", { level: d.levels[0] })}</span>
                   {body}
                 </div>
               )}
