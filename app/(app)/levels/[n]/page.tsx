@@ -100,8 +100,12 @@ export default async function LevelPage({ params }: { params: Promise<{ n: strin
           <Link href={`/checkpoint/${n}`} className={buttonVariants({ size: "lg" })} data-testid="start-checkpoint">
             {t("levelPage.startCheckpoint")}
           </Link>
+        ) : n === 5 ? (
+          <Link href="/exam" className={buttonVariants({ size: "lg" })} data-testid="open-exam-prep">
+            {t("checkpoint.openPrep")}
+          </Link>
         ) : (
-          <p className="font-semibold text-muted-foreground">{n === 5 ? t("checkpoint.mockLater") : t("checkpoint.notYet")}</p>
+          <p className="font-semibold text-muted-foreground">{t("checkpoint.notYet")}</p>
         )}
       </section>
     </div>

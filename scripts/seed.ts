@@ -1,6 +1,6 @@
 /**
  * Seeds original starter content: 50 glossary terms (levels 1–2), shared decks,
- * scenarios (dialogues, sight translations, ethics) and 10 written-mock questions. Safe to run more than once.
+ * scenarios (dialogues, sight translations, ethics, oral mock) and the written-mock bank. Safe to run more than once.
  *
  *   npm run db:seed
  *

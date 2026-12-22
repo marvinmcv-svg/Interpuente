@@ -1,4 +1,4 @@
-import { Captions, ChevronRight, Layers, NotebookTabs, Shapes, Shield } from "lucide-react";
+import { Captions, ChevronRight, GraduationCap, Layers, NotebookTabs, Shapes, Shield } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
@@ -50,6 +50,7 @@ export default async function SettingsPage() {
       {/* Shortcuts to pages that are not in the phone tab bar. */}
       <nav aria-label={t("more")} className="tile flex flex-col divide-y-2 divide-border">
         {[
+          { href: "/exam", icon: GraduationCap, label: tn("exam") },
           { href: "/decks", icon: Layers, label: tn("decks") },
           { href: "/notes/notebook", icon: NotebookTabs, label: tn("notebook") },
           { href: "/notes/symbols", icon: Shapes, label: tn("symbols") },

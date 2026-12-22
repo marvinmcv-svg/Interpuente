@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Dumbbell, Home, Layers, PenLine, Settings, Shield, Zap } from "lucide-react";
+import { BookOpen, Dumbbell, GraduationCap, Home, Layers, PenLine, Settings, Shield, Zap } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -19,13 +19,14 @@ const ITEMS = [
 function useItems(isAdmin: boolean) {
   return [
     ...ITEMS,
+    { href: "/exam", key: "exam", icon: GraduationCap } as const,
     { href: "/decks", key: "decks", icon: Layers } as const,
     ...(isAdmin ? [{ href: "/admin", key: "admin", icon: Shield } as const] : []),
     { href: "/settings", key: "settings", icon: Settings } as const,
   ];
 }
 
-/** Phone tab bar: six slots at most; decks and admin are linked from Settings. */
+/** Phone tab bar: six slots at most; NBCMI prep, decks and admin are linked from Home and Settings. */
 function usePhoneItems() {
   return [...ITEMS, { href: "/settings", key: "settings", icon: Settings } as const];
 }

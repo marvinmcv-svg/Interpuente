@@ -54,6 +54,8 @@ export const ATTEMPT_TYPES = [
   "notes-check",
   "notes-vs-memory-memory",
   "notes-vs-memory-notes",
+  "oral-mock",
+  "oral-mock-sight",
 ] as const;
 
 export function drillById(id: string): DrillDef | undefined {

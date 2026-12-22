@@ -17,7 +17,8 @@
     "notes": "Notes",
     "notebook": "Notebook",
     "symbols": "Symbol bank",
-    "captionSessions": "Caption sessions"
+    "captionSessions": "Caption sessions",
+    "exam": "NBCMI prep"
   },
   "stats": {
     "level": "Level {level}",
@@ -61,7 +62,9 @@
     "openLevel": "Open level",
     "suggested": "Suggested drill",
     "streakToday": "You practised today",
-    "streakKeep": "Practise today to keep your streak"
+    "streakKeep": "Practise today to keep your streak",
+    "examTitle": "NBCMI prep",
+    "examBlurb": "Written and oral mocks, readiness and the registration checklist."
   },
   "login": {
     "title": "Welcome back",
@@ -261,7 +264,9 @@
     "notes-vs-memory": "Notes vs memory",
     "notes-check": "Notes check",
     "notes-vs-memory-memory": "Notes vs memory (memory)",
-    "notes-vs-memory-notes": "Notes vs memory (notes)"
+    "notes-vs-memory-notes": "Notes vs memory (notes)",
+    "oral-mock": "Oral mock",
+    "oral-mock-sight": "Oral mock · sight translation"
   },
   "drillBlurbs": {
     "ethics": "Pick the right action in tricky situations.",
@@ -550,7 +555,7 @@
     "alreadyPassed": "You have already passed this checkpoint.",
     "notYet": "Pass the earlier checkpoints first.",
     "notReady": "This checkpoint has no content yet.",
-    "mockLater": "The level 5 checkpoint is the full mock exam, which comes in a later phase.",
+    "mockLater": "The level 5 checkpoint is the full NBCMI-style mocks. Pass two of each type in a row to be ready.",
     "invalid": "These answers could not be graded.",
     "prompts": {
       "term": "Choose the translation",
@@ -567,8 +572,9 @@
       "2": "A quiz on terms, abbreviations and false cognates. Pass mark {pass}%.",
       "3": "Sight-translate the set forms. Pass mark {pass}% on average.",
       "4": "Interpret a full dialogue, line by line. Pass mark {pass}% on average.",
-      "5": "The full oral mock exam (coming in a later phase)."
-    }
+      "5": "Full written and oral mocks in NBCMI prep. Ready after two passes in a row of each."
+    },
+    "openPrep": "Go to NBCMI prep"
   },
   "captions": {
     "title": "Live captions",
@@ -620,5 +626,158 @@
     "emptySession": "Nothing was captioned in this session.",
     "markDifficult": "Mark as difficult",
     "unmarkDifficult": "Unmark difficult"
+  },
+  "exam": {
+    "title": "NBCMI prep",
+    "subtitle": "Mock exams, your readiness and the registration checklist.",
+    "back": "Back to NBCMI prep",
+    "startMock": "Start a mock",
+    "recent": "Recent mocks",
+    "inProgress": "In progress",
+    "emptyWritten": "The written question bank is empty. Ask Marvin to publish exam questions.",
+    "emptyOral": "There are no published scenarios for the oral mock yet.",
+    "notACourse": "InterPuente does not replace the 40-hour medical interpreter training course required for certification.",
+    "domains": {
+      "medical_knowledge": "Medical knowledge",
+      "ethics": "Ethics",
+      "roles_culture_legislation": "Roles, culture and legislation",
+      "consecutive": "Consecutive interpreting",
+      "sight": "Sight translation"
+    },
+    "written": {
+      "title": "Written mock",
+      "meta": "{questions} questions · {minutes} minutes · pass mark {pass}%",
+      "ruleQuestions": "{questions} multiple-choice questions",
+      "ruleTime": "{minutes} minutes; the exam submits itself when time runs out",
+      "rulePass": "Pass mark: {pass}%",
+      "ruleEnglish": "Questions are in English only, as in the real exam",
+      "domainsTitle": "Questions by domain",
+      "questionsCount": "{n, plural, one {# question} other {# questions}}",
+      "resumeNote": "You can move between questions freely. If you leave, you can come back and finish before the time runs out.",
+      "start": "Start the written mock"
+    },
+    "oral": {
+      "title": "Oral mock",
+      "meta": "12 mini-scenarios + 2 sight translations · 45–60 minutes · pass mark {pass}%",
+      "ruleConsecutive": "{n} consecutive mini-scenarios between a provider and a patient",
+      "ruleSight": "{n} sight translations, English into Spanish",
+      "ruleOnce": "Each segment plays once. No pausing, no going back.",
+      "rulePad": "Note pad in exam mode: four blank pages, one pen, no undo",
+      "rulePass": "Pass mark: {pass}%. Scores appear at the end.",
+      "startFull": "Start the full oral mock",
+      "startShort": "Short practice run",
+      "shortNote": "{consecutive} mini-scenarios and {sight} sight translation. Does not count toward readiness.",
+      "short": "Short run"
+    },
+    "runner": {
+      "leave": "Leave the exam (you can come back before time runs out)",
+      "timeLeft": "Time left: {time}",
+      "answeredOf": "{answered}/{total}",
+      "map": "Questions",
+      "goToAnswered": "Question {n}, answered",
+      "goToUnanswered": "Question {n}, not answered",
+      "questionOf": "Question {n} of {total}",
+      "previous": "Previous question",
+      "next": "Next",
+      "finish": "Review and submit",
+      "confirmUnanswered": "{n, plural, one {# question is} other {# questions are}} not answered. Submit anyway?",
+      "confirmAll": "All questions answered. Submit your exam?",
+      "keepGoing": "Keep going",
+      "submit": "Submit",
+      "grading": "Grading your exam…",
+      "timeUp": "Time is up. Grading your exam…",
+      "submitError": "Your answers could not be submitted. Check your connection and try again."
+    },
+    "oralRunner": {
+      "title": "Oral mock",
+      "segmentOf": "Segment {n} of {total}",
+      "elapsed": "Elapsed time: {time}",
+      "scenarioLabel": "Part {n} of {total} · consecutive",
+      "sightLabel": "Part {n} of {total} · sight translation",
+      "listenFirst": "Listen to the segment, then record your interpretation.",
+      "sightInstruction": "Read this document aloud in Spanish.",
+      "scoring": "Scoring your recordings… {done} of {total}",
+      "grading": "Grading your exam…",
+      "retryUploads": "Retry {n, plural, one {# recording} other {# recordings}}",
+      "gradeError": "The exam could not be graded.",
+      "retryGrade": "Try again",
+      "contentChanged": "The content of this mock has changed since it started. Start a new mock."
+    },
+    "results": {
+      "passed": "Passed!",
+      "failed": "Not yet",
+      "correctOf": "{correct} of {total} correct",
+      "passMark": "Pass mark: {pass}%",
+      "byDomain": "Results by domain",
+      "bySection": "Results by section",
+      "unitsPassed": "{passed} of {total} at the pass mark",
+      "addedTitle": "Added to your flashcards",
+      "addedHint": "Glossary terms from the questions you missed are now in your personal deck.",
+      "missedTitle": "{n, plural, one {# question to review} other {# questions to review}}",
+      "yourAnswer": "Your answer",
+      "correctAnswer": "Correct answer",
+      "noAnswer": "No answer",
+      "unitsTitle": "Each part",
+      "errorTypes": "Most common errors",
+      "weakSpotsHint": "Terms from the parts you missed were added to your personal deck.",
+      "shortNotCounted": "Short runs do not count toward the ready signal.",
+      "backToPrep": "Back to NBCMI prep",
+      "again": "Take another mock"
+    },
+    "dashboard": {
+      "readyTitle": "Ready to register",
+      "notReadyTitle": "Not ready yet",
+      "readyRule": "You are ready after passing two full mocks in a row of each type.",
+      "ready": "Ready",
+      "passesInARow": "{n} of 2 passes in a row",
+      "trendLabel": "{type} scores",
+      "trendAria": "{label}: {count, plural, one {# mock} other {# mocks}}",
+      "pointAria": "{date}: {score}%",
+      "passLine": "Pass mark {pass}%",
+      "noMocks": "No full mocks yet.",
+      "weakest": "Weakest areas",
+      "weakestEmpty": "Take a full mock to see your weakest areas.",
+      "date": "Date",
+      "score": "Score",
+      "result": "Result",
+      "pass": "Pass",
+      "fail": "Fail"
+    },
+    "checklist": {
+      "title": "Registration checklist",
+      "subtitle": "What you need before you register for the NBCMI exams. Tick items as you complete them.",
+      "progress": "{done} of {total} done",
+      "changeNote": "Requirements can change. Check certifiedmedicalinterpreters.org before registering.",
+      "items": {
+        "id": {
+          "title": "Valid government ID",
+          "detail": "You must be at least 18 years old."
+        },
+        "diploma": {
+          "title": "High school diploma",
+          "detail": "A high school diploma or its equivalent."
+        },
+        "photo": {
+          "title": "Professional photo",
+          "detail": "A recent, professional-looking photo for your profile."
+        },
+        "course": {
+          "title": "40-hour training certificate",
+          "detail": "A certificate from an accepted medical interpreter course of at least 40 hours."
+        },
+        "english": {
+          "title": "English proficiency proof",
+          "detail": "For example IELTS 7.0, TOEIC 730+, TOEFL, Parrot ILR 2+ or another listed test."
+        },
+        "fees": {
+          "title": "Fees",
+          "detail": "$40 registration, $190 written exam, $300 oral exam."
+        },
+        "oralWindow": {
+          "title": "Oral exam timing",
+          "detail": "Take the oral exam within 2 years of passing the written exam."
+        }
+      }
+    }
   }
 }

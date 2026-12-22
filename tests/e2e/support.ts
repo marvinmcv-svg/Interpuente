@@ -48,6 +48,8 @@ export async function resetLearner(email: string) {
   await db`delete from public.symbols where user_id = ${id}`;
   await db`delete from public.level_progress where user_id = ${id}`;
   await db`delete from public.live_sessions where user_id = ${id}`;
+  await db`delete from public.exam_attempts where user_id = ${id}`;
+  await db`delete from public.exam_checklist where user_id = ${id}`;
   await db`update public.profiles set current_level = 1 where id = ${id}`;
   await db.end();
 }

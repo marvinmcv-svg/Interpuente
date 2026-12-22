@@ -17,7 +17,8 @@
     "notes": "Notas",
     "notebook": "Cuaderno",
     "symbols": "Banco de símbolos",
-    "captionSessions": "Sesiones de subtítulos"
+    "captionSessions": "Sesiones de subtítulos",
+    "exam": "Preparación NBCMI"
   },
   "stats": {
     "level": "Nivel {level}",
@@ -61,7 +62,9 @@
     "openLevel": "Abrir nivel",
     "suggested": "Ejercicio sugerido",
     "streakToday": "Hoy ya practicó",
-    "streakKeep": "Practique hoy para mantener su racha"
+    "streakKeep": "Practique hoy para mantener su racha",
+    "examTitle": "Preparación NBCMI",
+    "examBlurb": "Simulacros escritos y orales, tu preparación y la lista para inscribirte."
   },
   "login": {
     "title": "Hola de nuevo",
@@ -261,7 +264,9 @@
     "notes-vs-memory": "Notas o memoria",
     "notes-check": "Revisión de notas",
     "notes-vs-memory-memory": "Notas o memoria (memoria)",
-    "notes-vs-memory-notes": "Notas o memoria (notas)"
+    "notes-vs-memory-notes": "Notas o memoria (notas)",
+    "oral-mock": "Simulacro oral",
+    "oral-mock-sight": "Simulacro oral · traducción a la vista"
   },
   "drillBlurbs": {
     "ethics": "Elija la acción correcta en situaciones difíciles.",
@@ -550,7 +555,7 @@
     "alreadyPassed": "Ya aprobó esta evaluación.",
     "notYet": "Primero apruebe las evaluaciones anteriores.",
     "notReady": "Esta evaluación aún no tiene contenido.",
-    "mockLater": "La evaluación del nivel 5 es el examen simulado completo, que llega en una fase posterior.",
+    "mockLater": "La prueba del nivel 5 son los simulacros completos tipo NBCMI. Aprueba dos seguidos de cada tipo para estar listo.",
     "invalid": "No se pudieron calificar estas respuestas.",
     "prompts": {
       "term": "Elija la traducción",
@@ -567,8 +572,9 @@
       "2": "Un cuestionario sobre términos, abreviaturas y falsos cognados. Se aprueba con {pass} %.",
       "3": "Traduzca a la vista los formularios asignados. Se aprueba con {pass} % de promedio.",
       "4": "Interprete un diálogo completo, línea por línea. Se aprueba con {pass} % de promedio.",
-      "5": "El examen oral simulado completo (llega en una fase posterior)."
-    }
+      "5": "Simulacros escritos y orales completos en Preparación NBCMI. Listo tras dos aprobados seguidos de cada uno."
+    },
+    "openPrep": "Ir a Preparación NBCMI"
   },
   "captions": {
     "title": "Subtítulos en vivo",
@@ -620,5 +626,158 @@
     "emptySession": "No se subtituló nada en esta sesión.",
     "markDifficult": "Marcar como difícil",
     "unmarkDifficult": "Quitar marca de difícil"
+  },
+  "exam": {
+    "title": "Preparación NBCMI",
+    "subtitle": "Exámenes de práctica, tu preparación y la lista para inscribirte.",
+    "back": "Volver a Preparación NBCMI",
+    "startMock": "Empezar un simulacro",
+    "recent": "Simulacros recientes",
+    "inProgress": "En curso",
+    "emptyWritten": "El banco de preguntas escritas está vacío. Pide a Marvin que publique preguntas.",
+    "emptyOral": "Todavía no hay escenarios publicados para el simulacro oral.",
+    "notACourse": "InterPuente no reemplaza el curso de 40 horas de formación de intérpretes médicos que exige la certificación.",
+    "domains": {
+      "medical_knowledge": "Conocimientos médicos",
+      "ethics": "Ética",
+      "roles_culture_legislation": "Funciones, cultura y legislación",
+      "consecutive": "Interpretación consecutiva",
+      "sight": "Traducción a la vista"
+    },
+    "written": {
+      "title": "Simulacro escrito",
+      "meta": "{questions} preguntas · {minutes} minutos · aprobado con {pass}%",
+      "ruleQuestions": "{questions} preguntas de opción múltiple",
+      "ruleTime": "{minutes} minutos; el examen se entrega solo cuando se acaba el tiempo",
+      "rulePass": "Nota mínima: {pass}%",
+      "ruleEnglish": "Las preguntas están solo en inglés, como en el examen real",
+      "domainsTitle": "Preguntas por área",
+      "questionsCount": "{n, plural, one {# pregunta} other {# preguntas}}",
+      "resumeNote": "Puedes moverte libremente entre preguntas. Si sales, puedes volver y terminar antes de que se acabe el tiempo.",
+      "start": "Empezar el simulacro escrito"
+    },
+    "oral": {
+      "title": "Simulacro oral",
+      "meta": "12 miniescenarios + 2 traducciones a la vista · 45–60 minutos · aprobado con {pass}%",
+      "ruleConsecutive": "{n} miniescenarios consecutivos entre un proveedor y un paciente",
+      "ruleSight": "{n} traducciones a la vista, del inglés al español",
+      "ruleOnce": "Cada segmento se escucha una sola vez. Sin pausas ni vuelta atrás.",
+      "rulePad": "Bloc de notas en modo examen: cuatro páginas en blanco, un bolígrafo, sin deshacer",
+      "rulePass": "Nota mínima: {pass}%. Los resultados aparecen al final.",
+      "startFull": "Empezar el simulacro oral completo",
+      "startShort": "Práctica corta",
+      "shortNote": "{consecutive} miniescenarios y {sight} traducción a la vista. No cuenta para la preparación.",
+      "short": "Práctica corta"
+    },
+    "runner": {
+      "leave": "Salir del examen (puedes volver antes de que se acabe el tiempo)",
+      "timeLeft": "Tiempo restante: {time}",
+      "answeredOf": "{answered}/{total}",
+      "map": "Preguntas",
+      "goToAnswered": "Pregunta {n}, respondida",
+      "goToUnanswered": "Pregunta {n}, sin responder",
+      "questionOf": "Pregunta {n} de {total}",
+      "previous": "Pregunta anterior",
+      "next": "Siguiente",
+      "finish": "Revisar y entregar",
+      "confirmUnanswered": "{n, plural, one {# pregunta está} other {# preguntas están}} sin responder. ¿Entregar de todos modos?",
+      "confirmAll": "Respondiste todas las preguntas. ¿Entregar el examen?",
+      "keepGoing": "Seguir",
+      "submit": "Entregar",
+      "grading": "Calificando tu examen…",
+      "timeUp": "Se acabó el tiempo. Calificando tu examen…",
+      "submitError": "No se pudieron enviar tus respuestas. Revisa tu conexión e inténtalo de nuevo."
+    },
+    "oralRunner": {
+      "title": "Simulacro oral",
+      "segmentOf": "Segmento {n} de {total}",
+      "elapsed": "Tiempo transcurrido: {time}",
+      "scenarioLabel": "Parte {n} de {total} · consecutiva",
+      "sightLabel": "Parte {n} de {total} · traducción a la vista",
+      "listenFirst": "Escucha el segmento y luego graba tu interpretación.",
+      "sightInstruction": "Lee este documento en voz alta en español.",
+      "scoring": "Calificando tus grabaciones… {done} de {total}",
+      "grading": "Calificando tu examen…",
+      "retryUploads": "Reintentar {n, plural, one {# grabación} other {# grabaciones}}",
+      "gradeError": "No se pudo calificar el examen.",
+      "retryGrade": "Intentar de nuevo",
+      "contentChanged": "El contenido de este simulacro cambió desde que empezó. Empieza uno nuevo."
+    },
+    "results": {
+      "passed": "¡Aprobado!",
+      "failed": "Todavía no",
+      "correctOf": "{correct} de {total} correctas",
+      "passMark": "Nota mínima: {pass}%",
+      "byDomain": "Resultados por área",
+      "bySection": "Resultados por sección",
+      "unitsPassed": "{passed} de {total} con nota aprobatoria",
+      "addedTitle": "Añadidos a tus tarjetas",
+      "addedHint": "Los términos del glosario de las preguntas que fallaste ya están en tu mazo personal.",
+      "missedTitle": "{n, plural, one {# pregunta para repasar} other {# preguntas para repasar}}",
+      "yourAnswer": "Tu respuesta",
+      "correctAnswer": "Respuesta correcta",
+      "noAnswer": "Sin respuesta",
+      "unitsTitle": "Cada parte",
+      "errorTypes": "Errores más comunes",
+      "weakSpotsHint": "Los términos de las partes que fallaste se añadieron a tu mazo personal.",
+      "shortNotCounted": "Las prácticas cortas no cuentan para la señal de preparación.",
+      "backToPrep": "Volver a Preparación NBCMI",
+      "again": "Hacer otro simulacro"
+    },
+    "dashboard": {
+      "readyTitle": "Listo para inscribirte",
+      "notReadyTitle": "Todavía no estás listo",
+      "readyRule": "Estarás listo cuando apruebes dos simulacros completos seguidos de cada tipo.",
+      "ready": "Listo",
+      "passesInARow": "{n} de 2 aprobados seguidos",
+      "trendLabel": "Resultados del {type}",
+      "trendAria": "{label}: {count, plural, one {# simulacro} other {# simulacros}}",
+      "pointAria": "{date}: {score}%",
+      "passLine": "Nota mínima {pass}%",
+      "noMocks": "Todavía no hay simulacros completos.",
+      "weakest": "Áreas más débiles",
+      "weakestEmpty": "Haz un simulacro completo para ver tus áreas más débiles.",
+      "date": "Fecha",
+      "score": "Resultado",
+      "result": "Estado",
+      "pass": "Aprobado",
+      "fail": "No aprobado"
+    },
+    "checklist": {
+      "title": "Lista para la inscripción",
+      "subtitle": "Lo que necesitas antes de inscribirte en los exámenes del NBCMI. Marca cada punto al completarlo.",
+      "progress": "{done} de {total} listos",
+      "changeNote": "Los requisitos pueden cambiar. Consulta certifiedmedicalinterpreters.org antes de inscribirte.",
+      "items": {
+        "id": {
+          "title": "Identificación oficial vigente",
+          "detail": "Debes tener al menos 18 años."
+        },
+        "diploma": {
+          "title": "Diploma de secundaria",
+          "detail": "Diploma de preparatoria (high school) o su equivalente."
+        },
+        "photo": {
+          "title": "Foto profesional",
+          "detail": "Una foto reciente y de aspecto profesional para tu perfil."
+        },
+        "course": {
+          "title": "Certificado de formación de 40 horas",
+          "detail": "Un certificado de un curso aceptado de intérprete médico de al menos 40 horas."
+        },
+        "english": {
+          "title": "Prueba de dominio del inglés",
+          "detail": "Por ejemplo IELTS 7.0, TOEIC 730+, TOEFL, Parrot ILR 2+ u otra prueba de la lista."
+        },
+        "fees": {
+          "title": "Cuotas",
+          "detail": "$40 de inscripción, $190 el examen escrito, $300 el examen oral."
+        },
+        "oralWindow": {
+          "title": "Plazo del examen oral",
+          "detail": "Presenta el examen oral dentro de los 2 años siguientes a aprobar el escrito."
+        }
+      }
+    }
   }
 }

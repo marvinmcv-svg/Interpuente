@@ -9,7 +9,8 @@ import { useItemAudio } from "./use-item-audio";
 /**
  * Big speaker button that plays a practice item. The text is available as a
  * caption (accessibility), hidden by default during listening drills.
- * `once` allows a single play, as in the exam.
+ * `once` allows a single play, as in the exam; `captionToggle={false}` hides
+ * the text toggle too (exam segments must be heard, not read).
  */
 export function PlayButton({
   item,
@@ -21,6 +22,7 @@ export function PlayButton({
   onEnd,
   className,
   playSignal = 0,
+  captionToggle = true,
 }: {
   item: string;
   caption: string;
@@ -32,6 +34,7 @@ export function PlayButton({
   className?: string;
   /** Increment to start playback from outside (e.g. when recording starts). */
   playSignal?: number;
+  captionToggle?: boolean;
 }) {
   const t = useTranslations("drills");
   const [showCaption, setShowCaption] = useState(!captionHidden);
@@ -71,16 +74,18 @@ export function PlayButton({
           {t(`errors.${audio.errorCode === "ai_cap_reached" ? "capReached" : audio.errorCode === "ai_not_configured" ? "notConfigured" : "audio"}`)}
         </p>
       )}
-      <button
-        type="button"
-        onClick={() => setShowCaption((s) => !s)}
-        aria-pressed={showCaption}
-        className="inline-flex items-center gap-1.5 rounded-xl px-2 py-1 text-xs font-extrabold uppercase tracking-wide text-secondary outline-none hover:bg-secondary-soft focus-visible:ring-4 focus-visible:ring-ring/40"
-      >
-        {showCaption ? <CaptionsOff className="size-4" aria-hidden /> : <Captions className="size-4" aria-hidden />}
-        {showCaption ? t("hideText") : t("showText")}
-      </button>
-      {showCaption && (
+      {captionToggle && (
+        <button
+          type="button"
+          onClick={() => setShowCaption((s) => !s)}
+          aria-pressed={showCaption}
+          className="inline-flex items-center gap-1.5 rounded-xl px-2 py-1 text-xs font-extrabold uppercase tracking-wide text-secondary outline-none hover:bg-secondary-soft focus-visible:ring-4 focus-visible:ring-ring/40"
+        >
+          {showCaption ? <CaptionsOff className="size-4" aria-hidden /> : <Captions className="size-4" aria-hidden />}
+          {showCaption ? t("hideText") : t("showText")}
+        </button>
+      )}
+      {captionToggle && showCaption && (
         <p lang={lang} className="tile max-w-xl whitespace-pre-line p-4 text-center text-lg font-bold" data-testid="caption">
           {caption}
         </p>

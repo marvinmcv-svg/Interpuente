@@ -101,6 +101,33 @@ export type Stroke = {
   erasedAt?: number;
 };
 
+/** One graded unit of an oral mock: a mini-scenario (all its lines) or a sight translation. */
+export type OralUnit = {
+  kind: "consecutive" | "sight";
+  scenarioId: string;
+  title: string;
+  /** Practice item keys, in order: scenario:<id>:<line> or scenario:<id>:all. */
+  items: string[];
+};
+
+/** What a mock exam drew, and (once finished) how each part went. */
+export type ExamDetails =
+  | {
+      kind: "written";
+      itemIds: string[];
+      answers?: Record<string, number | null>;
+      addedTermIds?: string[];
+    }
+  | {
+      kind: "oral";
+      units: OralUnit[];
+      attemptIds?: string[];
+      /** Score 0–100 per unit, same order as units. */
+      unitScores?: number[];
+    };
+
+export type DomainResult = { correct: number; total: number; score?: number };
+
 export type LiveLine = {
   /** Audio chunk the line came from (order within the session). */
   seq?: number;
@@ -361,9 +388,11 @@ export const examAttempts = pgTable("exam_attempts", {
     .notNull()
     .references(() => profiles.id, { onDelete: "cascade" }),
   type: examType("type").notNull(),
+  /** full = the real exam format; short = a quick practice run (not counted for readiness). */
+  variant: text("variant").notNull().default("full"),
   score: real("score"),
   resultsByDomain: jsonb("results_by_domain")
-    .$type<Record<string, { correct: number; total: number }>>()
+    .$type<Record<string, DomainResult>>()
     .notNull()
     .default({}),
   passed: boolean("passed"),
@@ -371,7 +400,25 @@ export const examAttempts = pgTable("exam_attempts", {
     .notNull()
     .defaultNow(),
   finishedAt: timestamp("finished_at", { withTimezone: true }),
-}).enableRLS();
+  details: jsonb("details").$type<ExamDetails | null>(),
+},
+(t) => [index("exam_attempts_user_idx").on(t.userId, t.startedAt)],
+).enableRLS();
+
+/** NBCMI registration checklist: one row per item the learner has ticked. */
+export const examChecklist = pgTable(
+  "exam_checklist",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    item: text("item").notNull(),
+    checkedAt: timestamp("checked_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.item] })],
+).enableRLS();
 
 export const liveSessions = pgTable("live_sessions", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -427,3 +474,4 @@ export type Profile = typeof profiles.$inferSelect;
 export type Attempt = typeof attempts.$inferSelect;
 export type NotePad = typeof notePads.$inferSelect;
 export type SymbolRow = typeof symbols.$inferSelect;
+export type ExamAttempt = typeof examAttempts.$inferSelect;

@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { DrillFrame } from "@/components/drills/drill-frame";
+import { buttonVariants } from "@/components/ui/button";
 import { withUser } from "@/db";
 import { requireUser } from "@/lib/auth";
 import { buildCheckpoint } from "@/lib/checkpoints";
@@ -36,7 +38,18 @@ export default async function CheckpointPage({ params }: { params: Promise<{ lev
 
   const checkpoint = await withUser(user.id, (tx) => buildCheckpoint(tx, level));
   if (!checkpoint) return notice(t("notReady"));
-  if (checkpoint.type === "mock") return notice(t("mockLater"));
+  if (checkpoint.type === "mock") {
+    return (
+      <DrillFrame title={t("title", { level })} mic={false} closeHref={`/levels/${level}`}>
+        <div className="flex flex-col items-center gap-6 py-16 text-center">
+          <p className="text-lg font-bold text-muted-foreground">{t("mockLater")}</p>
+          <Link href="/exam" className={buttonVariants({ size: "lg" })}>
+            {t("openPrep")}
+          </Link>
+        </div>
+      </DrillFrame>
+    );
+  }
   if (checkpoint.type === "quiz") return <QuizCheckpoint level={level} questions={checkpoint.questions} locale={locale} />;
 
   const decks = await decksFor(user.id, user.profile.role === "admin");

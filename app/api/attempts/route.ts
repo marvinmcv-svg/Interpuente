@@ -23,6 +23,9 @@ const SPEECH_DRILLS: Record<string, { items: RegExp; modes: ("interpret" | "repe
   "growing-segments": { items: /^content:growing:/, modes: ["interpret"] },
   "notes-vs-memory-memory": { items: /^content:growing:/, modes: ["interpret"] },
   "notes-vs-memory-notes": { items: /^content:growing:/, modes: ["interpret"] },
+  // Oral mock exam: consecutive lines and whole sight-translation forms.
+  "oral-mock": { items: /^scenario:[^:]+:\d+$/, modes: ["interpret"] },
+  "oral-mock-sight": { items: /^scenario:[^:]+:all$/, modes: ["interpret"] },
 };
 
 const MAX_AUDIO_BYTES = 10 * 1024 * 1024;

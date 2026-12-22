@@ -4,6 +4,7 @@
  * TODO(marvin): review all seed content for accuracy and tone before colleagues use it.
  */
 import type { ScenarioLine, TermVariants } from "./schema";
+import { extraExamItems, oralMockScenarios } from "./seed-exam";
 
 export type SeedTerm = {
   english: string;
@@ -291,6 +292,7 @@ export const seedScenarios: SeedScenario[] = [
       { speaker: "Doctor", language: "en", text: "Cut down on salt as much as you can, and come back in four weeks so we can check it again.", reference_translation: "Reduzca la sal todo lo que pueda y regrese en cuatro semanas para volver a revisarla." },
     ],
   },
+  ...oralMockScenarios,
 ];
 
 export type SeedExamItem = {
@@ -301,7 +303,10 @@ export type SeedExamItem = {
   explanation: string;
 };
 
-/** 6 medical knowledge, 2 ethics, 2 roles/culture/legislation (roughly the exam's weighting). */
+/**
+ * The written mock bank: 33 medical knowledge, 9 ethics, 13 roles/culture/legislation,
+ * enough to draw a full 51-question mock by domain weight.
+ */
 export const seedExamItems: SeedExamItem[] = [
   {
     domain: "medical_knowledge",
@@ -391,4 +396,5 @@ export const seedExamItems: SeedExamItem[] = [
     answerIndex: 0,
     explanation: "First-person interpreting lets the provider and patient speak directly to each other, with the interpreter voicing each party as “I.”",
   },
+  ...extraExamItems,
 ];

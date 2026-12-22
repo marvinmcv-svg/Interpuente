@@ -11,7 +11,7 @@ import { ethicsQuestions } from "@/lib/drills/ethics";
  *   2 Terminology   – quiz: terms, abbreviations and false cognates
  *   3 Sight translation – drill set: sight-translate the listed forms
  *   4 Consecutive   – drill set: interpret every line of a dialogue
- *   5 Exam readiness – full mocks (Phase 4)
+ *   5 Exam readiness – the full mocks in NBCMI prep (/exam)
  */
 export type QuizQuestion =
   | { kind: "term"; id: string; prompt: string; promptLang: "en" | "es"; options: { value: string; label: string }[] }

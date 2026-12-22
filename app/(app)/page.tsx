@@ -1,5 +1,5 @@
 import { and, eq, isNull } from "drizzle-orm";
-import { Dumbbell, Flame, NotebookText, Zap } from "lucide-react";
+import { ChevronRight, Dumbbell, Flame, GraduationCap, NotebookText, Zap } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { LearningPath } from "@/components/learning-path";
@@ -98,6 +98,21 @@ export default async function HomePage() {
       </div>
 
       <LearningPath current={level} levels={levels} />
+
+      <Link
+        href="/exam"
+        className="tile flex items-center gap-4 p-5 outline-none hover:bg-muted focus-visible:ring-4 focus-visible:ring-ring/40"
+        data-testid="exam-prep-link"
+      >
+        <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-secondary-soft text-secondary">
+          <GraduationCap className="size-8" aria-hidden />
+        </span>
+        <span className="flex flex-1 flex-col">
+          <span className="text-lg font-black">{t("home.examTitle")}</span>
+          <span className="text-sm font-semibold text-muted-foreground">{t("home.examBlurb")}</span>
+        </span>
+        <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
+      </Link>
     </div>
   );
 }
