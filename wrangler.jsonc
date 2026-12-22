@@ -13,14 +13,24 @@
     { "binding": "WORKER_SELF_REFERENCE", "service": "interpuente" }
   ],
   "observability": { "enabled": true },
-  // Non-secret configuration. Secrets (SUPABASE_SECRET_KEY, DATABASE_URL,
+  // Encrypted, pooled connection to Supabase as the limited `interpuente_app` role.
+  // Query caching is off on purpose: results depend on who is signed in.
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "5d0bc20f0ca34a389f8180781ecebef8" }],
+
+  // Practice recordings and note photos. Without this binding the app still works
+  // but keeps no files.
+  // TODO(marvin): turn on R2 in the Cloudflare dashboard, then create the bucket and uncomment:
+  // "r2_buckets": [{ "binding": "FILES", "bucket_name": "interpuente-files" }],
+
+  // Non-secret configuration. Secrets (SUPABASE_SECRET_KEY,
   // ANTHROPIC_API_KEY, provider keys) are set with `wrangler secret put`.
+  // NEXT_PUBLIC_* values are inlined at build time, so also set them in the build environment.
   "vars": {
-    "LLM_PROVIDER": "claude",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://ubvvphvicanlyfvbrnuw.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_orcRQQMMackWQAc0zNuxOg_TCjv20y6",
+    // TODO(marvin): switch to "claude" once ANTHROPIC_API_KEY and AI_MONTHLY_CAP_USD are set.
+    "LLM_PROVIDER": "mock",
     "STT_PROVIDER": "mock",
     "TTS_PROVIDER": "mock"
-    // TODO(marvin): NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-    // and AI_MONTHLY_CAP_USD — also set them in the build environment, since
-    // NEXT_PUBLIC_* values are inlined at build time.
   }
 }

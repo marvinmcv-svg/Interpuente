@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/login", "/invite", "/auth", "/offline", "/manifest.webmanifest", "/sw.js"];
+const PUBLIC_PATHS = ["/login", "/invite", "/auth", "/api/health", "/offline", "/manifest.webmanifest", "/sw.js"];
 
 /** Refreshes the Supabase session cookie and redirects signed-out users to /login. */
 export async function updateSession(request: NextRequest) {

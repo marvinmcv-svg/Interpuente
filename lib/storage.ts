@@ -1,11 +1,15 @@
 import "server-only";
+import { filesBucket } from "@/lib/storage-r2";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export type Bucket = "recordings" | "notes";
 
 /**
- * Uploads a file to the signed-in user's own folder. Runs with the user's
- * session, so storage row-level security applies (see the storage migration).
+ * Saves a file in the signed-in user's own folder and returns its path.
+ * On Cloudflare files go to R2 and are only served by /api/files, which reads
+ * from the signed-in user's folder. Elsewhere (local dev, tests) they go to
+ * Supabase Storage with the user's session, so its row-level security applies.
+ * Returns null when no bucket is set up: the drill still works, nothing is kept.
  */
 export async function uploadOwnFile(
   bucket: Bucket,
@@ -13,16 +17,26 @@ export async function uploadOwnFile(
   name: string,
   data: Uint8Array,
   contentType: string,
-): Promise<string> {
-  const supabase = await createSupabaseServerClient();
+): Promise<string | null> {
   const path = `${userId}/${name}`;
+  const files = filesBucket();
+  if (files === null) {
+    console.warn("file not kept: no FILES bucket is bound");
+    return null;
+  }
+  if (files !== "not-cloudflare") {
+    await files.put(`${bucket}/${path}`, data, { httpMetadata: { contentType } });
+    return path;
+  }
+  const supabase = await createSupabaseServerClient();
   const { error } = await supabase.storage.from(bucket).upload(path, data, { contentType, upsert: false });
   if (error) throw error;
   return path;
 }
 
-/** Short-lived link for playing back or viewing one of the user's own files. */
-export async function signedUrl(bucket: Bucket, path: string, seconds = 3600): Promise<string | null> {
+/** Link for playing back or viewing one of the signed-in user's own files. */
+export async function ownFileUrl(bucket: Bucket, path: string, seconds = 3600): Promise<string | null> {
+  if (filesBucket() !== "not-cloudflare") return `/api/files/${bucket}/${path.split("/").at(-1)}`;
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path, seconds);
   if (error) return null;

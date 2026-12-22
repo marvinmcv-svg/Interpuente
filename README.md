@@ -44,4 +44,12 @@ Edit `db/schema.ts`, then `npm run db:generate`. Hand-written RLS policies live 
 npm run deploy
 ```
 
-See `TODO(marvin)` items in `.env.example` and `wrangler.jsonc` for the hosted Supabase project, secrets and build-time public variables. Copy `supabase/templates/*.html` into the hosted project's email templates and disable sign-ups there.
+Live at https://interpuente.marvinmcv.workers.dev. `GET /api/health` says whether it can reach its database and whether file storage is set up.
+
+- **Build from a checkout without `.env.local`**, with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` set to the values in `wrangler.jsonc`. They are fixed at build time, so a local value would end up in the live app.
+- **Database:** hosted Supabase, reached through the Hyperdrive config `interpuente-db` (query caching off) as the limited `interpuente_app` role. The hosted schema was created in one step, as the migration `interpuente_schema`, so mark the files in `supabase/migrations` as applied (`supabase migration repair`) before using `npm run db:push`.
+- **Files:** recordings and note photos go to the R2 bucket bound as `FILES` and are only served by `/api/files`, from the signed-in user's own folder. Without the binding, drills work but nothing is kept. Local dev and tests use local Supabase Storage.
+- **Supabase dashboard:** set the Site URL to the live address, copy `supabase/templates/*.html` into the email templates, and turn off sign-ups.
+- **Secrets:** `SUPABASE_SECRET_KEY` (needed for invitations), plus `ANTHROPIC_API_KEY` when real AI is turned on.
+
+Open choices are marked `TODO(marvin)` in `.env.example` and `wrangler.jsonc`.

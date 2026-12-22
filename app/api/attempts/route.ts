@@ -11,7 +11,7 @@ import { drillById, isDrillUnlocked } from "@/lib/drills/catalog";
 import { resolveItem } from "@/lib/drills/items";
 import { PadSchema } from "@/lib/notes/pad-schema";
 import { feedWeakSpots, recordAttempt, termsInText, unlockedLevel } from "@/lib/progress";
-import { audioType, signedUrl, uploadOwnFile } from "@/lib/storage";
+import { audioType, ownFileUrl, uploadOwnFile } from "@/lib/storage";
 
 /** Spoken drills: which item keys each accepts and whether it is scored as interpreting or repeating. */
 const SPEECH_DRILLS: Record<string, { items: RegExp; modes: ("interpret" | "repeat")[] }> = {
@@ -134,7 +134,7 @@ export async function POST(req: NextRequest) {
       sourceLang: item.sourceLang,
       expected,
       expectedLang: spokenLang,
-      recordingUrl: await signedUrl("recordings", recordingPath),
+      recordingUrl: recordingPath && (await ownFileUrl("recordings", recordingPath)),
       weakTerms: saved.weakTerms,
       sourceTerms: saved.sourceTerms,
     });
